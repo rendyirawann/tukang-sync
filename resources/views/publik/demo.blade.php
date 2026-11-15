@@ -99,10 +99,21 @@
 
     var form = document.getElementById('demoForm');
     if (form) {
-        form.addEventListener('submit', function () {
+        // Anti-spam menolak formulir yang dikirim < 3 detik setelah halaman dimuat.
+        // Pengunjung wajar sering langsung klik, jadi tunggu sisa waktunya lalu kirim sendiri.
+        var dimuat = Date.now(), MIN = {{ (int) config('security.antispam.min_seconds', 3) }} * 1000 + 600, terkirim = false;
+        form.addEventListener('submit', function (e) {
             var t = document.getElementById('demoTombol');
+            if (terkirim) { e.preventDefault(); return; }
+            var sisa = MIN - (Date.now() - dimuat);
             t.disabled = true;
             t.innerText = 'Membuat akun demo...';
+            if (sisa > 0) {
+                e.preventDefault();
+                setTimeout(function () { terkirim = true; form.submit(); }, sisa);
+            } else {
+                terkirim = true;
+            }
         });
     }
 
