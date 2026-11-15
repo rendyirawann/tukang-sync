@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             RolePermissionSeeder::class,
             SuperAdminSeeder::class,
             SaasSeeder::class,
+            DemoRoleSeeder::class,
         ]);
 
         // Tim contoh hanya untuk lingkungan pengembangan.

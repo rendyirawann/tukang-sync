@@ -38,6 +38,7 @@ class Team extends Model
     protected $fillable = [
         'slug', 'nama', 'kota', 'alamat', 'email', 'no_wa', 'status', 'plan_id',
         'lifetime', 'aktif_sampai', 'max_users', 'catatan_admin', 'diaktifkan_pada',
+        'is_demo', 'demo_kedaluwarsa',
     ];
 
     protected function casts(): array
@@ -48,6 +49,8 @@ class Team extends Model
             'aktif_sampai' => 'datetime',
             'diaktifkan_pada' => 'datetime',
             'max_users' => 'integer',
+            'is_demo' => 'boolean',
+            'demo_kedaluwarsa' => 'datetime',
         ];
     }
 

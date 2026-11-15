@@ -82,6 +82,7 @@
         </nav>
 
         <div class="flex items-center gap-2">
+            <a href="{{ route('demo') }}" class="hidden rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-navy-900 sm:inline-flex">Masuk sebagai Demo</a>
             <a href="#masuk" class="hidden rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-navy-900 sm:inline-flex">Masuk</a>
             <a href="{{ route('daftar', ['paket' => $unggulan?->kode]) }}" class="inline-flex rounded-lg bg-navy-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-navy-700">Daftar</a>
             <button type="button" id="tsMenuBtn" class="inline-flex size-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 md:hidden" aria-label="Buka menu" aria-expanded="false" aria-controls="tsMenu">
@@ -94,6 +95,7 @@
         <a href="#kalkulator" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Simulasi RAB</a>
         <a href="#harga" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Harga</a>
         <a href="#masuk" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-navy-700 hover:bg-slate-50">Masuk dengan kode tim</a>
+        <a href="{{ route('demo') }}" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-navy-700 hover:bg-slate-50">Masuk sebagai Demo</a>
     </nav>
 </header>
 
@@ -131,6 +133,7 @@
                     <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
                 </a>
                 <a href="#harga" class="inline-flex rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-navy-900 transition hover:border-slate-400 hover:bg-slate-50">Lihat paket</a>
+                <a href="{{ route('demo') }}" class="inline-flex rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-navy-900 transition hover:border-slate-400 hover:bg-slate-50">Masuk sebagai Demo</a>
             </div>
 
             {{-- Masuk dengan kode tim --}}
