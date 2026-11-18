@@ -300,6 +300,57 @@
 </section>
 
 {{-- ============ KALKULATOR ============ --}}
+<section id="tampilan" class="tp-wrap">
+    <style>
+        .tp-wrap{padding:80px 20px;background:linear-gradient(180deg,#f8fafc,#fff);border-bottom:1px solid #e2e8f0}
+        .tp-in{max-width:1200px;margin:0 auto}
+        .tp-eye{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b08a35;margin-bottom:8px}
+        .tp-h{font-size:clamp(24px,4vw,36px);font-weight:800;letter-spacing:-.02em;color:#0d1830;margin:0}
+        .tp-sub{margin-top:12px;color:#475569;max-width:640px}
+        .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px;margin-top:40px}
+        .tp-card{margin:0;border-radius:16px;overflow:hidden;background:#fff;border:1px solid #e2e8f0;box-shadow:0 20px 40px -20px rgba(15,23,42,.25);transition:transform .25s}
+        .tp-card:hover{transform:translateY(-4px)}
+        .tp-bar{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;background:#f1f5f9;border-bottom:1px solid #e2e8f0}
+        .tp-bar i{width:9px;height:9px;border-radius:50%;background:#f87171}.tp-bar i:nth-child(2){background:#fbbf24}.tp-bar i:nth-child(3){background:#34d399}
+        .tp-bar span{margin-left:10px;font-size:11px;color:#64748b;background:#fff;border-radius:6px;padding:2px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+        .tp-card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+        .tp-card figcaption{padding:14px 18px;font-size:14px;color:#475569;display:flex;flex-direction:column;gap:2px}
+        .tp-card figcaption strong{color:#0d1830;font-size:15px}
+        .tp-phones{display:flex;justify-content:center;gap:24px;margin-top:40px;flex-wrap:wrap}
+        .tp-phones img{width:200px;height:400px;object-fit:cover;object-position:top;border-radius:28px;border:8px solid #0f172a;box-shadow:0 20px 40px -15px rgba(15,23,42,.45);background:#fff}
+        .tp-note{text-align:center;margin-top:16px;font-size:13px;color:#64748b}
+    </style>
+    <div class="tp-in">
+        <p class="tp-eye">Lihat tampilannya</p>
+        <h2 class="tp-h">Begini rasanya mencatat proyek di Tukangsync</h2>
+        <p class="tp-sub">Tangkapan layar asli dari panel tim — bukan ilustrasi.</p>
+        <div class="tp-grid">
+            <figure class="tp-card">
+                <div class="tp-bar"><i></i><i></i><i></i><span>tukang.hustlesync.my.id</span></div>
+                <a href="{{ asset('images/tampilan/dashboard.webp') }}" target="_blank" rel="noopener"><img src="{{ asset('images/tampilan/dashboard.webp') }}" alt="Tangkapan layar Dasbor tim" loading="lazy" width="1200" height="750"></a>
+                <figcaption><strong>Dasbor tim</strong><span>Ringkasan proyek, total RAB, progres & belanja bulan ini.</span></figcaption>
+            </figure>
+            <figure class="tp-card">
+                <div class="tp-bar"><i></i><i></i><i></i><span>tukang.hustlesync.my.id</span></div>
+                <a href="{{ asset('images/tampilan/proyek-detail.webp') }}" target="_blank" rel="noopener"><img src="{{ asset('images/tampilan/proyek-detail.webp') }}" alt="Tangkapan layar Rekap RAB proyek" loading="lazy" width="1200" height="750"></a>
+                <figcaption><strong>Rekap RAB proyek</strong><span>Total per kategori pekerjaan dan per lokasi bangunan.</span></figcaption>
+            </figure>
+            <figure class="tp-card">
+                <div class="tp-bar"><i></i><i></i><i></i><span>tukang.hustlesync.my.id</span></div>
+                <a href="{{ asset('images/tampilan/material.webp') }}" target="_blank" rel="noopener"><img src="{{ asset('images/tampilan/material.webp') }}" alt="Tangkapan layar Katalog material" loading="lazy" width="1200" height="750"></a>
+                <figcaption><strong>Katalog material</strong><span>Harga material, upah & alat milik tim sendiri.</span></figcaption>
+            </figure>
+            <figure class="tp-card">
+                <div class="tp-bar"><i></i><i></i><i></i><span>tukang.hustlesync.my.id</span></div>
+                <a href="{{ asset('images/tampilan/analisa.webp') }}" target="_blank" rel="noopener"><img src="{{ asset('images/tampilan/analisa.webp') }}" alt="Tangkapan layar Analisa harga satuan" loading="lazy" width="1200" height="750"></a>
+                <figcaption><strong>Analisa harga satuan</strong><span>Koefisien AHSP untuk menghitung kebutuhan otomatis.</span></figcaption>
+            </figure>
+        </div>
+        <div class="tp-phones"><img src="{{ asset('images/tampilan/dashboard-m.webp') }}" alt="Tampilan HP: Dasbor" loading="lazy" width="390" height="780"><img src="{{ asset('images/tampilan/proyek-detail-m.webp') }}" alt="Tampilan HP: Detail proyek" loading="lazy" width="390" height="780"></div>
+        <p class="tp-note">Tampilan HP — rapi juga di layar kecil. Data pada gambar adalah data contoh.</p>
+    </div>
+</section>
+
 <section id="kalkulator" class="scroll-mt-16 border-b border-slate-200 bg-white py-20">
     <div class="mx-auto grid max-w-full grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12">
         <div class="min-w-0 space-y-4 lg:col-span-5">
