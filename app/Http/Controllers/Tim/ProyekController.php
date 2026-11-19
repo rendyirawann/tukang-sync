@@ -130,6 +130,10 @@ class ProyekController extends TimController
             'tanggal_selesai' => ['nullable', 'date', 'after_or_equal:tanggal_mulai'],
             'status' => ['required', Rule::enum(StatusKegiatan::class)],
             'pagu' => ['nullable', 'integer', 'min:0'],
+        ], [], [
+            'nama' => 'nama proyek',
+            'kode' => 'kode proyek',
+            'pagu' => 'nilai kontrak / pagu',
         ]) + ['pagu' => 0];
     }
 

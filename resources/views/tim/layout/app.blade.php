@@ -25,6 +25,8 @@
         .tp-side a.nav-i:hover { background: rgba(255,255,255,.04); color: #fff; }
         .tp-side a.nav-i.active { background: rgba(201,164,76,.10); color: #fff; border-left-color: var(--tp-gold); }
         .tp-side a.nav-i.active i { color: var(--tp-gold); }
+        /* Metronic tidak punya utilitas min-w-0; tanpa ini judul panjang mendorong header melebar di HP. */
+        .min-w-0 { min-width: 0 !important; }
         .tp-main { margin-left: 250px; min-height: 100vh; display: flex; flex-direction: column; }
         .tp-top { background: var(--bs-body-bg); border-bottom: 1px solid var(--bs-gray-200); position: sticky; top: 0; z-index: 100; }
         .tp-overlay { display: none; }

@@ -172,8 +172,27 @@ return [
     ],
 
     'attributes' => [
-        // Proyek / kegiatan
-        'nama' => 'Nama Kegiatan',
+        // Pengaturan aplikasi (panel superadmin › Settings)
+        'site_name' => 'Nama Aplikasi',
+        'site_short_name' => 'Nama Singkat',
+        'site_tagline' => 'Tagline',
+        'site_font' => 'Font',
+        'site_theme_color' => 'Warna Tema',
+        'site_description' => 'Deskripsi Situs',
+        'site_keywords' => 'Kata Kunci',
+        'site_author' => 'Penulis',
+        'seo_robots' => 'Aturan Robots',
+        'seo_twitter_handle' => 'Akun Twitter/X',
+        'seo_google_verification' => 'Kode Verifikasi Google',
+        'footer_owner' => 'Pemilik di Footer',
+        'footer_github' => 'Tautan GitHub',
+        'footer_linkedin' => 'Tautan LinkedIn',
+        'site_logo' => 'Logo',
+        'site_favicon' => 'Favicon',
+        'site_og_image' => 'Gambar Pratinjau (OG)',
+        // Umum dipakai banyak form (material, analisa, struktur, belanja);
+        // form proyek memberi nama atribut sendiri di ProyekController.
+        'nama' => 'Nama',
         'kode' => 'Kode',
         'pagu' => 'Pagu',
         'pelaksanaan_real' => 'Biaya Pelaksanaan Real',

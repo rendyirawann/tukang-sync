@@ -137,7 +137,7 @@
         }
 
         var dark = isDark();
-        var color = host.getAttribute(dark ? 'data-color-dark' : 'data-color-light') || '#6366f1';
+        var color = host.getAttribute(dark ? 'data-color-dark' : 'data-color-light') || '#2B5288';
         var background = host.getAttribute(dark ? 'data-bg-dark' : 'data-bg-light') || '#eef2f8';
 
         // Downloading starts immediately (p5 is ~1MB) but the canvas is only

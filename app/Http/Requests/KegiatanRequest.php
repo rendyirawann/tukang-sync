@@ -97,6 +97,7 @@ class KegiatanRequest extends FormRequest
     public function attributes(): array
     {
         return [
+            'nama' => 'Nama Proyek',
             'pagu' => 'Pagu',
             'rate_ppn' => 'persentase PPN',
             'rate_pph' => 'persentase PPh',

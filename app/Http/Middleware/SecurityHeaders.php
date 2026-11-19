@@ -122,7 +122,9 @@ class SecurityHeaders
             "worker-src 'self' blob:",
             'frame-src '.implode(' ', $frame).$extraList,
             "frame-ancestors 'self'",
-            "form-action 'self'",
+            // Perpanjang langganan mengirim form lalu dialihkan ke WhatsApp admin;
+            // Chrome menerapkan form-action pada redirect, jadi wa.me harus diizinkan.
+            "form-action 'self' https://wa.me https://api.whatsapp.com",
             "base-uri 'self'",
             "object-src 'none'",
         ];

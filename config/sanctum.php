@@ -50,7 +50,9 @@ return [
     |
     */
 
-    'expiration' => null,
+    // Token API (aplikasi Android) kedaluwarsa setelah 30 hari secara bawaan;
+    // atur lewat SANCTUM_EXPIRATION (menit). Kosongkan = tidak kedaluwarsa.
+    'expiration' => env('SANCTUM_EXPIRATION', 60 * 24 * 30),
 
     /*
     |--------------------------------------------------------------------------

@@ -35,7 +35,7 @@ final class DataContohProyek
                 'kode' => 'PRJ-001',
                 'nama' => 'Rumah Tinggal 2 Lantai - Bpk. Andi',
                 'lokasi' => 'Jl. Melati No. 5, Bandung',
-                'status' => StatusKegiatan::cases()[1] ?? StatusKegiatan::cases()[0],
+                'status' => StatusKegiatan::Berjalan,
                 'pagu' => 450000000,
                 'tanggal_mulai' => now()->subMonth(),
                 'tanggal_selesai' => now()->addMonths(5),
@@ -52,7 +52,7 @@ final class DataContohProyek
                 'kt1' => $lt2->ruangan()->create(['nama' => 'Kamar Tidur 1', 'panjang' => 4, 'lebar' => 3, 'tinggi' => 3.2]),
             ];
 
-            $a = fn (string $kode) => Analisa::where('kode', $kode)->first();
+            $a = fn (?string $kode): ?Analisa => $kode === null ? null : Analisa::where('kode', $kode)->first();
 
             $baris = [
                 // [lantai, ruangan, komponen, nama, jumlah, p, l, t, analisa, progres]
@@ -86,7 +86,7 @@ final class DataContohProyek
                     'panjang' => $p,
                     'lebar' => $l,
                     'tinggi' => $t,
-                    'satuan' => $analisa?->satuan ?? $komponen->satuanBawaan(),
+                    'satuan' => $analisa->satuan ?? $komponen->satuanBawaan(),
                     'progres' => $progres,
                     'urutan' => $i,
                     'created_by' => $owner?->id,

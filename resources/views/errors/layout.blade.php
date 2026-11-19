@@ -64,6 +64,6 @@
             @endif
         </div>
     </main>
-    <footer>&copy; {{ now()->year }} {{ $appName }}. All rights reserved.</footer>
+    <footer>&copy; {{ now()->year }} {{ $appName }}. Hak cipta dilindungi.</footer>
 </body>
 </html>

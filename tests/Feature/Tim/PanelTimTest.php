@@ -84,6 +84,18 @@ class PanelTimTest extends TimTestCase
         $this->assertSoftDeleted($proyek);
     }
 
+    public function test_pesan_validasi_memakai_istilah_proyek_dan_material(): void
+    {
+        $this->actingAs($this->owner());
+
+        $this->from($this->url('proyek/baru'))->post($this->url('proyek'), ['status' => 'draft'])
+            ->assertRedirect($this->url('proyek/baru'))
+            ->assertSessionHasErrors(['nama' => 'Kolom nama proyek wajib diisi.']);
+
+        $this->from($this->url('material'))->post($this->url('material'), [])
+            ->assertSessionHasErrors(['nama' => 'Kolom Nama wajib diisi.']);
+    }
+
     public function test_lokasi_dari_proyek_lain_ditolak(): void
     {
         $this->actingAs($this->owner());

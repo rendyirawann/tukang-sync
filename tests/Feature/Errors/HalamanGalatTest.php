@@ -51,6 +51,11 @@ class HalamanGalatTest extends TestCase
             [502, 'Gateway Bermasalah'],
             [503, 'Sedang Dalam Pemeliharaan'],
             [504, 'Waktu Tunggu Server Habis'],
+            [402, 'Langganan Diperlukan'],
+            [410, 'Permintaan Tidak Dapat Diproses'],
+            [418, 'Permintaan Tidak Dapat Diproses'],
+            [501, 'Terjadi Gangguan'],
+            [507, 'Terjadi Gangguan'],
         ];
     }
 
@@ -92,7 +97,7 @@ class HalamanGalatTest extends TestCase
     {
         $this->from('/daftar')->post('/_uji/validasi', [])
             ->assertRedirect('/daftar')
-            ->assertSessionHasErrors(['nama' => 'Kolom Nama Kegiatan wajib diisi.']);
+            ->assertSessionHasErrors(['nama' => 'Kolom Nama wajib diisi.']);
     }
 
     public function test_validasi_ajax_web_mengembalikan_json_422(): void

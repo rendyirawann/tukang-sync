@@ -20,6 +20,8 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $aktif_sampai
  * @property Carbon|null $diaktifkan_pada
  * @property int $max_users
+ * @property bool $is_demo
+ * @property Carbon|null $demo_kedaluwarsa
  */
 class Team extends Model
 {

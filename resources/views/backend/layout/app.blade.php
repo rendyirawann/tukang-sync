@@ -161,7 +161,7 @@
                         <a href="{{ route('dashboard') }}" class="app-brand">
                             <img src="{{ $brand['logo_url'] }}" alt="" class="app-brand__mark" width="34" height="34" />
                             <span class="min-w-0">
-                                <span class="app-brand__name d-block">{{ $brand['name'] }}</span>
+                                <span class="app-brand__name d-block">@include('partials.brand-wordmark')</span>
                                 <span class="app-brand__tagline">{{ $brand['tagline'] }}</span>
                             </span>
                         </a>

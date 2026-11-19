@@ -72,15 +72,15 @@
              colour is a step stronger than the accent, because topology
              draws very thin strokes. --}}
         <div id="auth-vanta" aria-hidden="true"
-            data-color-light="#4f46e5" data-bg-light="#eef2f8"
-            data-color-dark="#818cf8" data-bg-dark="#0b1120"></div>
+            data-color-light="#2B5288" data-bg-light="#eef2f8"
+            data-color-dark="#C9A24E" data-bg-dark="#0b1120"></div>
 
         <!--begin::Story panel-->
         <section class="auth-story">
             <a href="{{ url('/') }}" class="auth-story__brand text-decoration-none">
                 <img src="{{ $brand['logo_url'] }}" alt="" class="auth-story__logo" width="52" height="52" />
                 <span>
-                    <span class="auth-story__name d-block">{{ $brand['name'] }}</span>
+                    <span class="auth-story__name d-block">@include('partials.brand-wordmark')</span>
                     <span class="auth-story__tagline">{{ $brand['tagline'] }}</span>
                 </span>
             </a>
