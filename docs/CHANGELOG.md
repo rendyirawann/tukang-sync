@@ -26,6 +26,9 @@ Semua perubahan penting dicatat di sini. Format mengikuti
   terang/gelap/ikuti sistem, dan menu profil.
 - Setelan per paket **Tampilkan harga ke pelanggan**. Bila mati, harga diganti
   "Hubungi admin" di beranda, pendaftaran, status, dan langganan.
+- Alat pembuat **gambar kerja dari sketsa** (`alat/gambar-kerja`, dipakai di komputer
+  Windows ber-AutoCAD, bukan di server): server MCP untuk AutoCAD, pustaka gambar
+  berskala, dan contoh rumah kos (sketsa, DWG, PDF).
 
 ### Diubah
 - Tampilan panel tim ditulis ulang: sidebar kaca dengan pembagian bagian,
