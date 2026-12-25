@@ -8,6 +8,7 @@ use App\Enums\Peran;
 use App\Enums\StatusTim;
 use App\Models\Lampiran;
 use App\Models\Plan;
+use App\Models\ShopDrawingRevisi;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
@@ -51,7 +52,7 @@ final class TimDemo
      */
     public function buat(): array
     {
-        $plan = Plan::where('kode', 'lifetime')->first() ?? Plan::query()->orderBy('urutan')->first();
+        $plan = Plan::where('kode', 'bulanan')->first() ?? Plan::query()->orderBy('urutan')->first();
 
         return DB::transaction(function () use ($plan) {
             $slug = Team::buatSlug();
@@ -124,6 +125,7 @@ final class TimDemo
         $userIds = User::query()->where('team_id', $tim->id)->pluck('id');
 
         $lampiran = Lampiran::withoutGlobalScopes()->where('team_id', $tim->id)->pluck('path');
+        $gambar = ShopDrawingRevisi::withoutGlobalScopes()->where('team_id', $tim->id)->pluck('path');
         $avatar = User::query()->where('team_id', $tim->id)->whereNotNull('avatar')->pluck('avatar');
 
         DB::transaction(function () use ($tim, $userIds) {
@@ -142,7 +144,7 @@ final class TimDemo
             $tim->forceDelete();
         });
 
-        foreach ($lampiran as $path) {
+        foreach ($lampiran->concat($gambar) as $path) {
             Storage::disk(Lampiran::DISK)->delete($path);
         }
 

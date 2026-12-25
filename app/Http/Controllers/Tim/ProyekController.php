@@ -79,11 +79,12 @@ class ProyekController extends TimController
             'ringkasan' => $rab->ringkasan($kegiatan),
             'pekerjaan' => $pekerjaan,
             'rekap' => $tab === 'material' ? $rab->rekapMaterial($kegiatan) : collect(),
-            'log' => $tab === 'log' ? LogHarian::where('kegiatan_id', $kegiatan->id)->with('pembuat:id,name')->latest('tanggal')->latest('id')->paginate(20)->withQueryString() : null,
-            'belanja' => $tab === 'belanja' ? $kegiatan->bahanBakuItems()->latest('tanggal_beli')->latest('id')->paginate(30)->withQueryString() : null,
+            'log' => $tab === 'log' ? LogHarian::where('kegiatan_id', $kegiatan->id)->with(['pembuat:id,name', 'foto'])->latest('tanggal')->latest('id')->paginate(20)->withQueryString() : null,
+            'gambar' => $tab === 'gambar' ? $kegiatan->shopDrawing()->with('revisiTerakhir')->get() : collect(),
+            'kontrak' => $tab === 'kontrak' && Izin::kelolaKontrak($request->user()) ? $kegiatan->kontrak()->get() : collect(),
+            'belanja' => $tab === 'belanja' ? $kegiatan->bahanBakuItems()->reorder()->latest('tanggal_beli')->latest('id')->paginate(30)->withQueryString() : null,
             'materials' => $tab === 'belanja' ? Material::aktif()->get(['id', 'nama', 'satuan', 'harga']) : collect(),
             'jenisBangunan' => Bangunan::JENIS,
-            'cuaca' => LogHarian::CUACA,
             'user' => $request->user(),
         ]);
     }
@@ -130,6 +131,12 @@ class ProyekController extends TimController
             'tanggal_selesai' => ['nullable', 'date', 'after_or_equal:tanggal_mulai'],
             'status' => ['required', Rule::enum(StatusKegiatan::class)],
             'pagu' => ['nullable', 'integer', 'min:0'],
+            'klien_nama' => ['nullable', 'string', 'max:150'],
+            'klien_jabatan' => ['nullable', 'string', 'max:100'],
+            'klien_identitas' => ['nullable', 'string', 'max:60'],
+            'klien_telepon' => ['nullable', 'string', 'max:30'],
+            'klien_alamat' => ['nullable', 'string', 'max:255'],
+            'konsultan_pengawas' => ['nullable', 'string', 'max:150'],
         ], [], [
             'nama' => 'nama proyek',
             'kode' => 'kode proyek',

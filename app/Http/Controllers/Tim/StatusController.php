@@ -38,7 +38,7 @@ class StatusController extends Controller
             ."Kode tim: {$tim->slug}\n"
             ."Invoice: {$bayar->kode}\n"
             .'Paket: '.($bayar->plan->nama ?? '-')."\n"
-            .'Nominal: '.$bayar->nominalLabel()."\n"
+            .'Nominal: '.$bayar->nominalPublik()."\n"
             .'Nama: '.($nama ?? '-')."\n"
             ."Tim: {$tim->nama}\n"
             .'Bukti transfer saya lampirkan.';

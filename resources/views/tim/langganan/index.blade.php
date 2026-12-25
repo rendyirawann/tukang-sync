@@ -2,55 +2,59 @@
 @section('title', 'Langganan')
 
 @section('content')
-<div class="row g-5">
-    <div class="col-xl-5">
-        <div class="card shadow-sm bg-navy text-white mb-5"><div class="card-body p-8">
-            <div style="color:#c8d3e6">Paket saat ini</div>
-            <div class="fs-2hx fw-bolder">{{ $tim->plan?->nama ?? '-' }}</div>
-            <div class="fs-5 text-gold fw-semibold mb-2">{{ $tim->lifetime ? 'Lifetime — tanpa masa berakhir' : 'Berlaku sampai '.$tim->masaBerlakuLabel() }}</div>
-            @if (! $tim->lifetime && $tim->sisaHari() !== null)<div style="color:#c8d3e6">Sisa {{ $tim->sisaHari() }} hari</div>@endif
-            <div class="mt-4" style="color:#c8d3e6">Kode tim <span class="kode-badge">{{ $tim->slug }}</span> · maks. {{ $tim->max_users }} akun</div>
-        </div></div>
+<div class="jarak jarak--2">
+    <div class="jarak align-content-start">
+        <div class="paket-kini">
+            <div class="paket-kini__label">Paket saat ini</div>
+            <div class="paket-kini__nama">{{ $tim->plan?->nama ?? '-' }}</div>
+            <div class="text-gold fw-semibold">{{ $tim->lifetime ? 'Berlaku selamanya' : 'Berlaku sampai '.$tim->masaBerlakuLabel() }}</div>
+            <div class="paket-kini__kaki">
+                @if (! $tim->lifetime && $tim->sisaHari() !== null)<span>Sisa <b>{{ $tim->sisaHari() }} hari</b></span>@endif
+                <span>Kode tim <b>{{ $tim->slug }}</b></span>
+                <span>Maksimal <b>{{ $tim->max_users }} akun</b></span>
+            </div>
+        </div>
 
         @if ($boleh)
-        <div class="card shadow-sm"><div class="card-body p-8">
-            <h4 class="fw-bold mb-4">{{ $tim->lifetime ? 'Ganti paket' : 'Perpanjang / ganti paket' }}</h4>
-            <form method="POST" action="{{ route('tim.langganan.store', $tim->slug) }}">
+        <div class="card"><div class="card-body">
+            <div class="bagian__kepala"><h2 class="bagian__judul">{{ $tim->lifetime ? 'Ganti paket' : 'Perpanjang atau ganti paket' }}</h2></div>
+            <form method="POST" action="{{ route('tim.langganan.store', $tim->slug) }}" data-loader="Membuat tagihan…">
                 @csrf
                 @foreach ($plans as $p)
-                    <label class="d-flex align-items-center border rounded p-4 mb-3 gap-3" style="cursor:pointer">
+                    <label class="pilih">
                         <input class="form-check-input" type="radio" name="plan_id" value="{{ $p->id }}" @checked($loop->first) required>
                         <span class="flex-grow-1"><span class="fw-bold d-block">{{ $p->nama }}</span><span class="text-muted fs-7">{{ $p->periodeLabel() }}</span></span>
-                        <span class="fw-bolder" style="color:var(--tp-primary)">{{ $p->hargaLabel() }}</span>
+                        <span class="fw-bold {{ $p->is_harga_tampil ? 'angka' : 'text-muted fs-7' }}">{{ $p->hargaPublik() }}</span>
                     </label>
                 @endforeach
                 @if ($rekening->isNotEmpty())
-                    <div class="text-muted fs-7 mb-3">Transfer ke: {{ $rekening->map(fn ($r) => $r->bank.' '.$r->nomor.' a.n. '.$r->atas_nama)->implode(' · ') }}</div>
+                    <h3 class="fs-6 fw-bold mt-6 mb-3">Transfer ke</h3>
+                    @include('publik._rekening')
                 @endif
-                <button class="btn btn-success w-100">Buat tagihan & konfirmasi via WhatsApp</button>
+                <button class="btn btn-success w-100 mt-4"><i class="ki-outline ki-whatsapp" aria-hidden="true"></i>Buat tagihan dan konfirmasi via WhatsApp</button>
             </form>
         </div></div>
         @else
-            <div class="alert alert-info">Hanya owner/kontraktor yang dapat memperpanjang langganan.</div>
+            <div class="alert alert-info mb-0">Hanya owner atau kontraktor yang dapat memperpanjang langganan.</div>
         @endif
     </div>
-    <div class="col-xl-7">
-        <div class="card shadow-sm"><div class="card-header"><h3 class="card-title fw-bold">Riwayat pembayaran</h3></div>
-            <div class="card-body pt-0 table-responsive">
-                <table class="table table-row-dashed fs-7">
-                    <thead><tr class="text-muted fs-8 text-uppercase"><th>Invoice</th><th>Jenis</th><th>Paket</th><th class="text-end">Nominal</th><th>Status</th><th>Periode</th></tr></thead>
-                    <tbody>
-                    @forelse ($riwayat as $b)
-                        <tr><td class="font-monospace">{{ $b->kode }}</td><td>{{ $b->jenisLabel() }}</td><td>{{ $b->plan?->nama }}</td>
-                            <td class="text-end fw-bold">{{ $b->nominalLabel() }}</td>
-                            <td><span class="badge badge-light-{{ $b->status->warna() }}">{{ $b->status->label() }}</span></td>
-                            <td class="text-muted">{{ $b->periode_mulai?->format('d/m/Y') }}{{ $b->periode_selesai ? ' – '.$b->periode_selesai->format('d/m/Y') : ($b->periode_mulai ? ' – selamanya' : '') }}</td></tr>
-                    @empty
-                        <tr><td colspan="6" class="text-center text-muted py-8">Belum ada pembayaran.</td></tr>
-                    @endforelse
-                    </tbody>
-                </table>
-            </div></div>
-    </div>
+    <div class="card align-self-start"><div class="card-header align-items-center"><h2 class="card-title">Riwayat pembayaran</h2></div>
+        <div class="card-body">
+            @if ($riwayat->isEmpty())
+                <x-kosong ikon="ki-wallet" judul="Belum ada pembayaran" teks="Tagihan yang Anda buat beserta statusnya tampil di sini." />
+            @else
+            <table class="table table-row-dashed tabel-kartu">
+                <thead><tr><th>Tagihan</th><th class="text-end">Nominal</th><th>Status</th><th>Periode</th></tr></thead>
+                <tbody>
+                @foreach ($riwayat as $b)
+                    <tr><td class="utama"><div class="fw-semibold">{{ $b->plan?->nama }} · {{ $b->jenisLabel() }}</div><div class="text-muted fs-7">{{ $b->kode }}</div></td>
+                        <td data-label="Nominal" class="text-end text-nowrap">{{ $b->nominalPublik() }}</td>
+                        <td data-label="Status"><span class="badge badge-light-{{ $b->status->warna() }}">{{ $b->status->label() }}</span></td>
+                        <td data-label="Periode" class="text-muted">{{ $b->periode_mulai ? $b->periode_mulai->translatedFormat('j M Y').' – '.($b->periode_selesai?->translatedFormat('j M Y') ?? 'selamanya') : '-' }}</td></tr>
+                @endforeach
+                </tbody>
+            </table>
+            @endif
+        </div></div>
 </div>
 @endsection

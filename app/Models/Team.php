@@ -150,6 +150,21 @@ class Team extends Model
         return $this->aktif_sampai->translatedFormat('d M Y');
     }
 
+    /**
+     * Identitas kop surat untuk semua dokumen PDF tim.
+     *
+     * @return array{nama: string, alamat: string, telepon: string, email: string}
+     */
+    public function kopSurat(): array
+    {
+        return [
+            'nama' => $this->nama,
+            'alamat' => trim(implode(', ', array_filter([$this->alamat, $this->kota]))) ?: '-',
+            'telepon' => $this->no_wa ?: '-',
+            'email' => $this->email ?: '-',
+        ];
+    }
+
     public function kuotaTersisa(): int
     {
         return max(0, $this->max_users - $this->users()->count());

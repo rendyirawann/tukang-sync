@@ -27,8 +27,11 @@ class Lampiran extends Model
 
     public const DISK = 'lampiran';
 
+    /** Konteks foto dokumentasi laporan harian (terpisah dari foto struk). */
+    public const KONTEKS_LOG_HARIAN = 'log_harian';
+
     protected $fillable = [
-        'kegiatan_id', 'konteks', 'path', 'nama_asli',
+        'kegiatan_id', 'log_harian_id', 'konteks', 'path', 'nama_asli',
         'mime', 'ukuran', 'hash', 'keterangan', 'uploaded_by',
     ];
 

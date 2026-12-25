@@ -222,7 +222,8 @@ class User extends Authenticatable implements BannableContract
 
     public function getInitialsAttribute(): string
     {
-        $words = preg_split('/\s+/', trim((string) $this->name), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        // Tanda baca dibuang: "Budi (Owner)" harus menjadi BO, bukan "B(".
+        $words = preg_split('/[^\p{L}\p{N}]+/u', (string) $this->name, -1, PREG_SPLIT_NO_EMPTY) ?: [];
 
         if ($words === []) {
             return 'U';

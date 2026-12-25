@@ -45,6 +45,41 @@ class ActivityLog extends Model
         return $this->belongsTo(User::class);
     }
 
+    /** ID proyek tempat kejadian ini, dibaca dari jalurnya. */
+    public function kegiatanId(): ?int
+    {
+        return preg_match('~/(?:proyek|kegiatan)/(\d+)~', (string) $this->path, $m) === 1 ? (int) $m[1] : null;
+    }
+
+    /** Tab proyek yang memuat hasil kejadian ini. */
+    public function tabProyek(): string
+    {
+        return match ($this->modul) {
+            'rab' => 'rab',
+            'laporan' => 'log',
+            'gambar' => 'gambar',
+            'bahan_baku' => 'belanja',
+            default => 'ringkasan',
+        };
+    }
+
+    public function ikon(): string
+    {
+        return match ($this->modul) {
+            'auth' => 'ki-exit-right',
+            'kegiatan' => 'ki-abstract-26',
+            'rab', 'katalog' => 'ki-calculator',
+            'laporan' => 'ki-notepad-edit',
+            'gambar' => 'ki-design-frame',
+            'kontrak' => 'ki-document',
+            'bahan_baku' => 'ki-shop',
+            'kas', 'langganan' => 'ki-wallet',
+            'lampiran' => 'ki-paper-clip',
+            'pengguna' => 'ki-people',
+            default => 'ki-notification-status',
+        };
+    }
+
     // ------------------------------------------------------------------
     // Scopes
     // ------------------------------------------------------------------

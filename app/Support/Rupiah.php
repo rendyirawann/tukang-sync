@@ -16,6 +16,20 @@ final class Rupiah
         return $sign.($prefix ? 'Rp' : '').$abs;
     }
 
+    /** 96540808 -> "Rp96,5 jt" ; untuk sumbu grafik dan ruang sempit. */
+    public static function singkat(int|float|string|null $value): string
+    {
+        $n = (float) ($value ?? 0);
+
+        foreach ([[1e12, 'T'], [1e9, 'M'], [1e6, 'jt'], [1e3, 'rb']] as [$batas, $satuan]) {
+            if (abs($n) >= $batas) {
+                return ($n < 0 ? '-' : '').'Rp'.rtrim(rtrim(number_format(abs($n) / $batas, 1, ',', '.'), '0'), ',').' '.$satuan;
+            }
+        }
+
+        return self::format($n);
+    }
+
     /** 11.0 -> "11%" ; 1.75 -> "1,75%" */
     public static function persen(int|float|string|null $value, int $maxDecimals = 3): string
     {

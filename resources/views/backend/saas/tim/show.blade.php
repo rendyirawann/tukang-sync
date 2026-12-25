@@ -59,7 +59,7 @@
                     @endif
                     <form method="POST" action="{{ route('saas.tim.destroy', $team->slug) }}">
                         @csrf @method('DELETE')
-                        <button class="btn btn-sm btn-light-danger" onclick="return confirm('Hapus tim {{ $team->slug }}? Semua akun dinonaktifkan.')">Hapus</button>
+                        <button class="btn btn-sm btn-light-danger" onclick="return confirm('Hapus tim {{ $team->slug }}? Semua akun dinonaktifkan.')"><i class="ki-outline ki-trash fs-6"></i> Hapus</button>
                     </form>
                 </div>
             </div>
@@ -118,10 +118,10 @@
                                         <td><span class="badge badge-light-{{ $u->is_active ? 'success' : 'secondary' }}">{{ $u->is_active ? 'Aktif' : 'Nonaktif' }}</span></td>
                                         <td class="fs-7">{{ $u->last_login?->diffForHumans() ?? '-' }}</td>
                                         <td class="text-end text-nowrap">
-                                            <button type="button" class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#ubah-{{ $u->id }}">Ubah</button>
+                                            <button type="button" class="btn btn-sm btn-light-primary" data-bs-toggle="modal" data-bs-target="#ubah-{{ $u->id }}"><i class="ki-outline ki-pencil fs-6"></i> Ubah</button>
                                             <form method="POST" action="{{ route('saas.tim.anggota.destroy', [$team->slug, $u->id]) }}" class="d-inline">
                                                 @csrf @method('DELETE')
-                                                <button class="btn btn-sm btn-light-danger" onclick="return confirm('Hapus akun {{ $u->email }}?')">Hapus</button>
+                                                <button class="btn btn-sm btn-light-danger" onclick="return confirm('Hapus akun {{ $u->email }}?')"><i class="ki-outline ki-trash fs-6"></i> Hapus</button>
                                             </form>
                                         </td>
                                     </tr>

@@ -1,14 +1,17 @@
 <?php
 
+use App\Http\Controllers\Tim\AktivitasController;
 use App\Http\Controllers\Tim\AkunController;
 use App\Http\Controllers\Tim\AnalisaController;
 use App\Http\Controllers\Tim\AnggotaController;
 use App\Http\Controllers\Tim\BelanjaController;
+use App\Http\Controllers\Tim\KontrakController;
 use App\Http\Controllers\Tim\LanggananController;
 use App\Http\Controllers\Tim\LogHarianController;
 use App\Http\Controllers\Tim\MaterialController;
 use App\Http\Controllers\Tim\PekerjaanController;
 use App\Http\Controllers\Tim\ProyekController;
+use App\Http\Controllers\Tim\ShopDrawingController;
 use App\Http\Controllers\Tim\StrukturController;
 use Illuminate\Support\Facades\Route;
 
@@ -51,10 +54,42 @@ Route::delete('/proyek/{kegiatan}/pekerjaan/{pekerjaan}', [PekerjaanController::
 Route::patch('/proyek/{kegiatan}/pekerjaan/{pekerjaan}/progres', [PekerjaanController::class, 'progres'])->name('proyek.pekerjaan.progres');
 Route::post('/proyek/{kegiatan}/pekerjaan/{pekerjaan}/segarkan-harga', [PekerjaanController::class, 'segarkanHarga'])->name('proyek.pekerjaan.segarkan');
 
-// --- Log harian & belanja ---
+// --- Laporan harian ---
+Route::get('/laporan-harian', [LogHarianController::class, 'index'])->name('laporan.index');
+Route::get('/proyek/{kegiatan}/laporan-harian/pdf', [LogHarianController::class, 'pdf'])->middleware('throttle:30,1')->name('proyek.log.pdf');
+Route::get('/proyek/{kegiatan}/log-harian/baru', [LogHarianController::class, 'create'])->name('proyek.log.create');
+Route::get('/proyek/{kegiatan}/log-harian/{logHarian}', [LogHarianController::class, 'show'])->name('proyek.log.show');
+Route::get('/proyek/{kegiatan}/log-harian/{logHarian}/ubah', [LogHarianController::class, 'edit'])->name('proyek.log.edit');
+Route::get('/proyek/{kegiatan}/foto/{lampiran}', [LogHarianController::class, 'foto'])->name('proyek.log.foto');
+Route::delete('/proyek/{kegiatan}/foto/{lampiran}', [LogHarianController::class, 'hapusFoto'])->name('proyek.log.foto.destroy');
 Route::post('/proyek/{kegiatan}/log-harian', [LogHarianController::class, 'store'])->name('proyek.log.store');
 Route::put('/proyek/{kegiatan}/log-harian/{logHarian}', [LogHarianController::class, 'update'])->name('proyek.log.update');
 Route::delete('/proyek/{kegiatan}/log-harian/{logHarian}', [LogHarianController::class, 'destroy'])->name('proyek.log.destroy');
+
+// --- Shop drawing ---
+Route::get('/shop-drawing', [ShopDrawingController::class, 'index'])->name('gambar.index');
+Route::get('/proyek/{kegiatan}/shop-drawing/baru', [ShopDrawingController::class, 'create'])->name('proyek.gambar.create');
+Route::post('/proyek/{kegiatan}/shop-drawing', [ShopDrawingController::class, 'store'])->name('proyek.gambar.store');
+Route::get('/proyek/{kegiatan}/shop-drawing/{shopDrawing}', [ShopDrawingController::class, 'show'])->name('proyek.gambar.show');
+Route::get('/proyek/{kegiatan}/shop-drawing/{shopDrawing}/ubah', [ShopDrawingController::class, 'edit'])->name('proyek.gambar.edit');
+Route::put('/proyek/{kegiatan}/shop-drawing/{shopDrawing}', [ShopDrawingController::class, 'update'])->name('proyek.gambar.update');
+Route::delete('/proyek/{kegiatan}/shop-drawing/{shopDrawing}', [ShopDrawingController::class, 'destroy'])->name('proyek.gambar.destroy');
+Route::post('/proyek/{kegiatan}/shop-drawing/{shopDrawing}/revisi', [ShopDrawingController::class, 'revisi'])->name('proyek.gambar.revisi');
+Route::patch('/proyek/{kegiatan}/shop-drawing/{shopDrawing}/tinjau', [ShopDrawingController::class, 'tinjau'])->name('proyek.gambar.tinjau');
+Route::get('/proyek/{kegiatan}/shop-drawing/{shopDrawing}/revisi/{revisi}/berkas', [ShopDrawingController::class, 'berkas'])->name('proyek.gambar.berkas');
+
+// --- Kontrak ---
+Route::get('/kontrak', [KontrakController::class, 'index'])->name('kontrak.index');
+Route::post('/kontrak', [KontrakController::class, 'store'])->name('kontrak.store');
+Route::get('/kontrak/{kontrak}', [KontrakController::class, 'show'])->name('kontrak.show');
+Route::put('/kontrak/{kontrak}', [KontrakController::class, 'update'])->name('kontrak.update');
+Route::delete('/kontrak/{kontrak}', [KontrakController::class, 'destroy'])->name('kontrak.destroy');
+Route::post('/kontrak/{kontrak}/pratinjau', [KontrakController::class, 'pratinjau'])->name('kontrak.pratinjau');
+Route::get('/kontrak/{kontrak}/pdf', [KontrakController::class, 'pdf'])->middleware('throttle:30,1')->name('kontrak.pdf');
+Route::post('/kontrak/{kontrak}/susun-ulang', [KontrakController::class, 'susunUlang'])->name('kontrak.susun-ulang');
+Route::patch('/kontrak/{kontrak}/status', [KontrakController::class, 'status'])->name('kontrak.status');
+
+// --- Belanja ---
 Route::post('/proyek/{kegiatan}/belanja', [BelanjaController::class, 'store'])->name('proyek.belanja.store');
 Route::delete('/proyek/{kegiatan}/belanja/{bahanBaku}', [BelanjaController::class, 'destroy'])->name('proyek.belanja.destroy');
 
@@ -80,6 +115,10 @@ Route::delete('/anggota/{user}', [AnggotaController::class, 'destroy'])->name('a
 // --- Langganan & akun (tetap bisa dipakai saat masa langganan habis) ---
 Route::get('/langganan', [LanggananController::class, 'index'])->name('langganan.index');
 Route::post('/langganan', [LanggananController::class, 'store'])->name('langganan.store');
+
+// --- Log aktivitas & notifikasi ---
+Route::get('/aktivitas', [AktivitasController::class, 'index'])->name('aktivitas.index');
+Route::post('/notifikasi/dibaca', [AktivitasController::class, 'dibaca'])->name('notifikasi.dibaca');
 
 Route::get('/akun', [AkunController::class, 'index'])->name('akun.index');
 Route::put('/akun/profil', [AkunController::class, 'profil'])->name('akun.profil');

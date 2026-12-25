@@ -133,6 +133,8 @@ tetapi lebih aman eksplisit.
 3. **Langganan › Kontak WhatsApp**: ganti nomor contoh dengan nomor WA Anda,
    tandai sebagai *utama* (tujuan tombol konfirmasi pendaftar).
 4. **Langganan › Paket**: periksa harga (Bulanan Rp49.000, Lifetime Rp99.000).
+   Harga Lifetime tidak tampil ke pelanggan selama "Tampilkan harga ke
+   pelanggan" mati.
 
 ## 5. Nyalakan HSTS (setelah HTTPS terbukti jalan)
 

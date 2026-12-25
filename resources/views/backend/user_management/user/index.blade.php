@@ -1042,7 +1042,7 @@
                 function openBanModal(id) {
                     $('#ban_user_id').val(id);
                     $('#ban_reason').val('');
-                    $('#ban_duration').val('permanent');
+                    $('#ban_duration').val('permanent').trigger('change');
                     $('#ModalBanUser').modal('show');
                 }
 

@@ -176,6 +176,29 @@ final class Izin
         return $user !== null && ($user->isPengelola() || $user->isPelaksana());
     }
 
+    /**
+     * Membuka, menyusun, dan memfinalkan kontrak.
+     *
+     * Termasuk MELIHAT: isinya memuat identitas (NIK/NPWP) dan syarat
+     * pembayaran klien, jadi tidak dibuka untuk pelaksana maupun viewer.
+     */
+    public static function kelolaKontrak(?User $user): bool
+    {
+        return $user?->isPengelola() ?? false;
+    }
+
+    /** Mengunggah shop drawing baru atau revisinya untuk ditinjau. */
+    public static function unggahShopDrawing(?User $user): bool
+    {
+        return $user !== null && ($user->isPengelola() || $user->isPelaksana());
+    }
+
+    /** Menyetujui, meminta revisi, atau menghapus shop drawing. */
+    public static function tinjauShopDrawing(?User $user): bool
+    {
+        return $user?->isPengelola() ?? false;
+    }
+
     /** Mengelola langganan tim (perpanjang / ganti paket). */
     public static function kelolaLangganan(?User $user): bool
     {

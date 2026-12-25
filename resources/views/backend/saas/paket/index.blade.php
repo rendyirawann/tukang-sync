@@ -15,15 +15,15 @@
                     @forelse ($plans as $plan)
                         <tr>
                             <td><div class="fw-bold">{{ $plan->nama }}</div><div class="text-muted fs-7">{{ $plan->kode }} · {{ $plan->deskripsi }}</div></td>
-                            <td class="fw-bold">{{ $plan->hargaLabel() }}</td>
+                            <td class="fw-bold">{{ $plan->hargaLabel() }}@unless ($plan->is_harga_tampil)<div class="text-muted fw-normal fs-8">Disembunyikan dari pelanggan</div>@endunless</td>
                             <td>{{ $plan->periodeLabel() }}</td>
                             <td>{{ $plan->max_users }}</td>
                             <td>{{ $plan->teams_count }}</td>
                             <td><span class="badge badge-light-{{ $plan->aktif ? 'success' : 'secondary' }}">{{ $plan->aktif ? 'Aktif' : 'Nonaktif' }}</span></td>
                             <td class="text-end text-nowrap">
-                                <button class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#paket-{{ $plan->id }}">Ubah</button>
+                                <button class="btn btn-sm btn-light-primary" data-bs-toggle="modal" data-bs-target="#paket-{{ $plan->id }}"><i class="ki-outline ki-pencil fs-6"></i> Ubah</button>
                                 <form method="POST" action="{{ route('saas.paket.destroy', $plan) }}" class="d-inline">@csrf @method('DELETE')
-                                    <button class="btn btn-sm btn-light-danger" onclick="return confirm('Hapus paket ini?')">Hapus</button></form>
+                                    <button class="btn btn-sm btn-light-danger" onclick="return confirm('Hapus paket ini?')"><i class="ki-outline ki-trash fs-6"></i> Hapus</button></form>
                             </td>
                         </tr>
                     @empty

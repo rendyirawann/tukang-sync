@@ -36,7 +36,7 @@
                 'applicationCategory' => 'BusinessApplication',
                 'operatingSystem' => 'Web, Android',
                 'description' => config('app.description'),
-                'offers' => $plans->map(fn ($p) => [
+                'offers' => $plans->where('is_harga_tampil', true)->map(fn ($p) => [
                     '@type' => 'Offer',
                     'name' => $p->nama,
                     'price' => (string) $p->harga,
@@ -302,6 +302,7 @@
 {{-- ============ KALKULATOR ============ --}}
 <section id="tampilan" class="tp-wrap">
     <style>
+        button:not(:disabled),[role="button"],summary,select{cursor:pointer}
         .tp-wrap{padding:80px 20px;background:linear-gradient(180deg,#f8fafc,#fff);border-bottom:1px solid #e2e8f0}
         .tp-in{max-width:1200px;margin:0 auto}
         .tp-eye{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b08a35;margin-bottom:8px}
@@ -403,7 +404,7 @@
         <div class="mx-auto mb-12 max-w-xl text-center">
             <p class="mb-2 text-xs font-bold uppercase tracking-wider text-gold-600">Harga</p>
             <h2 class="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">Pilih paket</h2>
-            <p class="mt-2 text-base text-slate-600">Satu harga transparan untuk satu tim. Tanpa biaya tambahan per proyek.</p>
+            <p class="mt-2 text-base text-slate-600">Satu paket untuk satu tim. Tanpa biaya tambahan per proyek.</p>
         </div>
 
         <div class="mx-auto grid max-w-4xl grid-cols-1 items-stretch gap-6 md:grid-cols-2">
@@ -421,7 +422,7 @@
                                 <span class="rounded-full border border-gold-300 bg-gold-50 px-2.5 py-1 text-xs font-bold text-gold-700">Paling hemat</span>
                             @endif
                         </div>
-                        <div class="mt-3 text-4xl font-extrabold tracking-tight tabular-nums text-navy-900">{{ $plan->hargaLabel() }}</div>
+                        <div class="mt-3 text-4xl font-extrabold tracking-tight tabular-nums text-navy-900">{{ $plan->hargaPublik() }}</div>
                         <p class="mt-1 text-xs text-slate-500">{{ $plan->periodeLabel() }}</p>
                         @if ($plan->deskripsi)
                             <p class="mt-4 text-sm text-slate-600">{{ $plan->deskripsi }}</p>

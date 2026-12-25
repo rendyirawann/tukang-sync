@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Support\Brand;
 use App\Support\SecurityLog;
 use App\View\Composers\NotificationComposer;
+use App\View\Composers\PanelTimComposer;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Auth\Events\Login;
@@ -193,6 +194,7 @@ class AppServiceProvider extends ServiceProvider
         });
 
         View::composer('backend.layout.navbar', NotificationComposer::class);
+        View::composer('tim.layout.app', PanelTimComposer::class);
     }
 
     /** @return array<string,string> */

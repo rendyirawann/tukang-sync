@@ -3,6 +3,7 @@
 use App\Http\Controllers\Tim\AuthController;
 use App\Http\Controllers\Tim\DashboardController;
 use App\Http\Controllers\Tim\StatusController;
+use App\Http\Middleware\CatatAktivitas;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -29,11 +30,11 @@ Route::prefix('{tim}')->name('tim.')->group(function () {
 
     Route::middleware(['tim', 'guest'])->group(function () {
         Route::get('/login', [AuthController::class, 'create'])->name('login');
-        Route::post('/login', [AuthController::class, 'store'])->middleware('throttle:login')->name('login.store');
+        Route::post('/login', [AuthController::class, 'store'])->middleware(['throttle:login', CatatAktivitas::class])->name('login.store');
     });
 
     // --- Panel anggota tim ---
-    Route::middleware(['auth', 'tim:anggota'])->group(function () {
+    Route::middleware(['auth', 'tim:anggota', CatatAktivitas::class])->group(function () {
         Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 

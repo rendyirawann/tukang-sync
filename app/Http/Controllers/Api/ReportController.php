@@ -469,11 +469,6 @@ class ReportController extends Controller
             return $bawaan + ['nama' => '', 'alamat' => '', 'telepon' => '', 'email' => ''];
         }
 
-        return [
-            'nama' => $tim->nama,
-            'alamat' => trim(implode(', ', array_filter([$tim->alamat, $tim->kota]))) ?: '-',
-            'telepon' => $tim->no_wa ?: '-',
-            'email' => $tim->email ?: '-',
-        ];
+        return $tim->kopSurat();
     }
 }

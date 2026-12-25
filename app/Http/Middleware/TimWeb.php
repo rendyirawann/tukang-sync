@@ -27,6 +27,7 @@ class TimWeb
         'tim.logout',
         'tim.akun.*',
         'tim.langganan.*',
+        'tim.notifikasi.*',
     ];
 
     public function handle(Request $request, Closure $next, string $mode = 'publik'): Response

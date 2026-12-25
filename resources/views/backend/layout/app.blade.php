@@ -24,6 +24,9 @@
     <link href="{{ asset('assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/css/style.bundle.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/css/app-shell.css') }}" rel="stylesheet" type="text/css" />
+    @foreach (['gerak', 'pilihan-cari'] as $berkas)
+    <link href="{{ asset("assets/css/{$berkas}.css") }}?v={{ filemtime(public_path("assets/css/{$berkas}.css")) }}" rel="stylesheet" type="text/css" />
+    @endforeach
     <!--end::Global Stylesheets Bundle-->
 
     <style>
@@ -133,6 +136,11 @@
 </head>
 
 <body id="kt_body" class="app-blank">
+    @if (request()->boolean('welcome'))
+        {{-- Setelah login, animasi pembukanya sudah ditangani #app-reveal. --}}
+        <script>try { sessionStorage.setItem('sudah-buka', '1'); } catch (e) { /* mode privat */ }</script>
+    @endif
+    @include('partials.loader')
 
     @if (request()->boolean('welcome'))
         {{-- Rendered server-side so the dashboard never flashes before the
@@ -209,6 +217,9 @@
     <script src="{{ asset('assets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
     <script src="{{ asset('assets/js/widgets.bundle.js') }}"></script>
     <script src="{{ asset('assets/js/app-shell.js') }}"></script>
+    @foreach (['gerak', 'pilihan-cari'] as $berkas)
+    <script src="{{ asset("assets/js/{$berkas}.js") }}?v={{ filemtime(public_path("assets/js/{$berkas}.js")) }}"></script>
+    @endforeach
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {

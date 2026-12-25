@@ -14,6 +14,31 @@ Semua perubahan penting dicatat di sini. Format mengikuti
   (`deploy/`, `docs/DEPLOYMENT.md`): FrankenPHP/Octane di port 8010, nginx +
   Let's Encrypt, systemd, cadangan harian.
 - Perintah terjadwal `saas:bersihkan-pendaftaran` (harian 02:00).
+- **Laporan harian** lengkap (jam kerja, cuaca pagi/siang/sore, tenaga kerja,
+  pekerjaan & volume, material masuk, alat, kendala, K3, rencana besok, foto)
+  dengan ekspor PDF berkop, progres fisik saat itu, dan kolom tanda tangan.
+- **Kontrak**: draft surat perjanjian tersusun otomatis dari data proyek, bisa
+  diedit (para pihak, nilai, termin, pasal) dengan pratinjau langsung, PDF
+  berlampiran RAB & daftar gambar. Saat difinalkan, isinya dibekukan.
+- **Shop drawing**: unggah gambar kerja, revisi R0, R1, …, dan persetujuan
+  pengelola (disetujui, disetujui dengan catatan, atau perlu revisi).
+- Notifikasi (ikon lonceng), log aktivitas panel tim, tema
+  terang/gelap/ikuti sistem, dan menu profil.
+- Setelan per paket **Tampilkan harga ke pelanggan**. Bila mati, harga diganti
+  "Hubungi admin" di beranda, pendaftaran, status, dan langganan.
+
+### Diubah
+- Tampilan panel tim ditulis ulang: sidebar kaca dengan pembagian bagian,
+  header berwarna, dasbor bergrafik, tata letak HP/tablet, tombol
+  Detail/Ubah/Hapus berlabel dan berwarna beda.
+- Semua dropdown punya kolom pencarian (`public/assets/js/pilihan-cari.js`).
+- Setiap proses memunculkan penanda memuat dan mengunci tombol sehingga tidak
+  terkirim dua kali (`public/assets/js/gerak.js`).
+- Harga paket Lifetime tidak lagi tampil ke pelanggan.
+
+### Diperbaiki
+- Riwayat belanja proyek menampilkan yang terlama di atas; kini yang terbaru.
+- Tombol Keluar tidak lagi menjadi putih saat disorot.
 
 ## [2.0.0] - 2026-11-08
 

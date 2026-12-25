@@ -11,6 +11,7 @@ use Database\Seeders\DemoTimSeeder;
 use Database\Seeders\RolePermissionSeeder;
 use Database\Seeders\SaasSeeder;
 use Database\Seeders\SuperAdminSeeder;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -25,6 +26,17 @@ abstract class TimTestCase extends TestCase
         parent::setUp();
         $this->seed([RolePermissionSeeder::class, SuperAdminSeeder::class, SaasSeeder::class, DemoTimSeeder::class]);
         $this->demo = Team::where('slug', 'DEMO')->firstOrFail();
+    }
+
+    /**
+     * Berganti pengguna berarti berganti sesi: middleware AuthenticateSession
+     * menolak sesi yang masih menyimpan hash password pengguna sebelumnya.
+     */
+    public function actingAs(Authenticatable $user, $guard = null)
+    {
+        $this->flushSession();
+
+        return parent::actingAs($user, $guard);
     }
 
     protected function owner(): User

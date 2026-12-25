@@ -56,6 +56,7 @@ class Kegiatan extends Model
     protected $fillable = [
         'kode', 'nama', 'keterangan', 'lokasi', 'sumber_dana',
         'tanggal_mulai', 'tanggal_selesai', 'status',
+        'klien_nama', 'klien_jabatan', 'klien_identitas', 'klien_telepon', 'klien_alamat', 'konsultan_pengawas',
         'pagu', 'pelaksanaan_real',
         'rate_ppn', 'rate_pph', 'rate_rencana', 'rate_kewajiban',
         'rate_administrasi', 'rate_perusahaan', 'rate_investor', 'jml_owner',
@@ -131,6 +132,18 @@ class Kegiatan extends Model
         return $this->hasMany(LogHarian::class)->orderByDesc('tanggal');
     }
 
+    /** @return HasMany<Kontrak, $this> */
+    public function kontrak(): HasMany
+    {
+        return $this->hasMany(Kontrak::class)->latest('id');
+    }
+
+    /** @return HasMany<ShopDrawing, $this> */
+    public function shopDrawing(): HasMany
+    {
+        return $this->hasMany(ShopDrawing::class)->orderBy('nomor');
+    }
+
     /** @return HasMany<CashFlow, $this> */
     public function cashFlows(): HasMany
     {
@@ -167,6 +180,20 @@ class Kegiatan extends Model
     public function updater(): BelongsTo
     {
         return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    // ------------------------------------------------------------------
+    // Waktu pelaksanaan
+    // ------------------------------------------------------------------
+
+    /** Lama pelaksanaan dalam hari kalender, hari pertama & terakhir dihitung. */
+    public function durasiHari(): ?int
+    {
+        if (! $this->tanggal_mulai || ! $this->tanggal_selesai) {
+            return null;
+        }
+
+        return (int) $this->tanggal_mulai->diffInDays($this->tanggal_selesai) + 1;
     }
 
     // ------------------------------------------------------------------

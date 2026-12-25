@@ -6,7 +6,7 @@ kas, dan bagi hasil. Web dan Android tersinkron dalam satu tim.
 
 ## Fitur utama
 
-- **Langganan per tim**: paket Bulanan (Rp49.000) dan Lifetime (Rp99.000),
+- **Langganan per tim**: paket Bulanan (Rp49.000) dan Lifetime (harga lewat admin),
   maksimal 4 akun per tim (owner, kontraktor, mandor, anggota, viewer).
 - **Pendaftaran publik** di `/daftar` → kode tim unik 4 karakter →
   konfirmasi transfer via WhatsApp → superadmin ACC dengan bukti tempel (Ctrl+V)

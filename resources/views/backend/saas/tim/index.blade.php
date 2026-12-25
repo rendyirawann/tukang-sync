@@ -64,7 +64,7 @@
                                 </td>
                                 <td>{{ $t->users_count }}/{{ $t->max_users }}</td>
                                 <td class="text-end">
-                                    <a href="{{ route('saas.tim.show', $t->slug) }}" class="btn btn-sm btn-light">Detail</a>
+                                    <a href="{{ route('saas.tim.show', $t->slug) }}" class="btn btn-sm btn-light-primary"><i class="ki-outline ki-eye fs-6"></i> Detail</a>
                                 </td>
                             </tr>
                         @empty

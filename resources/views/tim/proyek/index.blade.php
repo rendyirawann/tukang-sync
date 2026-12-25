@@ -1,42 +1,57 @@
 @extends('tim.layout.app')
 @section('title', 'Proyek & RAB')
 
+@php
+    use App\Support\Rupiah;
+    $kelola = \App\Support\Izin::kelolaKegiatan(auth()->user()) && ! $tim->hanyaBaca();
+    $warna = ['draft' => 'warning', 'berjalan' => 'primary', 'selesai' => 'success', 'batal' => 'danger'];
+    $disaring = $cari !== '' || $status !== '';
+@endphp
+
 @section('content')
-<div class="card shadow-sm">
-    <div class="card-header align-items-center flex-wrap gap-3 py-4">
-        <form class="d-flex gap-2 flex-wrap" method="GET">
-            <input name="q" value="{{ $cari }}" class="form-control form-control-sm w-200px" placeholder="Cari nama, kode, lokasi">
-            <select name="status" class="form-select form-select-sm w-150px" onchange="this.form.submit()">
+<div class="kepala">
+    <p class="kepala__sub mb-0">Setiap proyek memuat RAB, kebutuhan material, laporan harian, shop drawing, dan kontraknya.</p>
+    @if ($kelola)<div class="kepala__aksi"><a href="{{ route('tim.proyek.create', $tim->slug) }}" class="btn btn-primary"><i class="ki-outline ki-plus" aria-hidden="true"></i>Proyek baru</a></div>@endif
+</div>
+<div class="card">
+    <form class="saring" method="GET" data-saring>
+        <div class="penuh"><label class="form-label" for="sQ">Cari</label><input type="search" id="sQ" name="q" value="{{ $cari }}" class="form-control" placeholder="Nama, kode, atau lokasi"></div>
+        <div><label class="form-label" for="sStatus">Status</label>
+            <select name="status" id="sStatus" class="form-select">
                 <option value="">Semua status</option>
-                @foreach (\App\Enums\StatusKegiatan::cases() as $s)
-                    <option value="{{ $s->value }}" @selected($status === $s->value)>{{ ucfirst($s->value) }}</option>
-                @endforeach
-            </select>
-            <button class="btn btn-sm btn-light">Cari</button>
-        </form>
-        @if (\App\Support\Izin::kelolaKegiatan(auth()->user()))
-            <a href="{{ route('tim.proyek.create', $tim->slug) }}" class="btn btn-sm btn-primary">+ Proyek baru</a>
-        @endif
-    </div>
-    <div class="card-body pt-0 table-responsive">
-        <table class="table table-row-dashed align-middle">
-            <thead><tr class="text-muted fw-bold fs-7 text-uppercase"><th>Proyek</th><th>Lokasi</th><th>Status</th><th class="text-end">Pagu</th><th class="text-end">Total RAB</th></tr></thead>
-            <tbody>
-                @forelse ($proyek as $k)
+                @foreach (\App\Enums\StatusKegiatan::cases() as $s)<option value="{{ $s->value }}" @selected($status === $s->value)>{{ $s->label() }}</option>@endforeach
+            </select></div>
+        <div><button class="btn btn-garis w-100">Cari</button></div>
+    </form>
+    <div class="card-body">
+        @if ($proyek->isEmpty())
+            <x-kosong ikon="ki-abstract-26" :judul="$disaring ? 'Tidak ada proyek yang cocok' : 'Belum ada proyek'" :teks="$disaring ? 'Coba kata kunci atau status lain.' : 'Mulai dari nama proyek dan pemberi tugasnya. RAB menyusul.'">
+                @if ($kelola && ! $disaring)<a href="{{ route('tim.proyek.create', $tim->slug) }}" class="btn btn-primary">Buat proyek pertama</a>@endif
+            </x-kosong>
+        @else
+            <table class="table table-row-dashed tabel-kartu">
+                <thead><tr><th>Proyek</th><th>Lokasi</th><th>Status</th><th class="text-end">Nilai kontrak / pagu</th><th class="text-end">Total RAB</th><th></th></tr></thead>
+                <tbody>
+                @foreach ($proyek as $k)
                     <tr>
-                        <td><a href="{{ route('tim.proyek.show', [$tim->slug, $k]) }}" class="fw-bold text-gray-800 text-hover-primary">{{ $k->nama }}</a>
-                            <div class="text-muted fs-8">{{ $k->kode }}</div></td>
-                        <td>{{ $k->lokasi ?: '-' }}</td>
-                        <td><span class="badge badge-light-primary">{{ ucfirst($k->status->value ?? (string) $k->status) }}</span></td>
-                        <td class="text-end">Rp {{ number_format((int) $k->pagu, 0, ',', '.') }}</td>
-                        <td class="text-end fw-bold">Rp {{ number_format((int) $k->rab_total, 0, ',', '.') }}</td>
+                        <td class="utama"><div class="fw-bold">{{ $k->nama }}</div><div class="text-muted fs-7">{{ $k->kode ?: 'Tanpa kode' }}</div></td>
+                        <td data-label="Lokasi">{{ $k->lokasi ?: '-' }}</td>
+                        <td data-label="Status"><span class="badge badge-light-{{ $warna[$k->status->value] }}">{{ $k->status->label() }}</span></td>
+                        <td data-label="Nilai kontrak" class="text-end text-nowrap">{{ Rupiah::format($k->pagu) }}</td>
+                        <td data-label="Total RAB" class="text-end fw-bold angka text-nowrap">{{ Rupiah::format($k->rab_total) }}</td>
+                        <td class="aksi"><div class="aksi-jejer">
+                            <x-tombol jenis="detail" :href="route('tim.proyek.show', [$tim->slug, $k])" />
+                            @if ($kelola)
+                                <x-tombol jenis="ubah" :href="route('tim.proyek.edit', [$tim->slug, $k])" />
+                                <x-hapus :aksi="route('tim.proyek.destroy', [$tim->slug, $k])" tanya="Hapus proyek {{ $k->nama }} beserta seluruh RAB-nya?" />
+                            @endif
+                        </div></td>
                     </tr>
-                @empty
-                    <tr><td colspan="5" class="text-center text-muted py-10">Belum ada proyek.</td></tr>
-                @endforelse
-            </tbody>
-        </table>
-        {{ $proyek->links() }}
+                @endforeach
+                </tbody>
+            </table>
+            {{ $proyek->links() }}
+        @endif
     </div>
 </div>
 @endsection

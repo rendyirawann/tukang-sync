@@ -14,17 +14,19 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int $max_users
  * @property array<int|string, mixed>|null $fitur
  * @property bool $aktif
+ * @property bool $is_harga_tampil
  */
 class Plan extends Model
 {
     protected $fillable = [
-        'kode', 'nama', 'harga', 'durasi_bulan', 'max_users', 'deskripsi', 'fitur', 'aktif', 'urutan',
+        'kode', 'nama', 'harga', 'is_harga_tampil', 'durasi_bulan', 'max_users', 'deskripsi', 'fitur', 'aktif', 'urutan',
     ];
 
     protected function casts(): array
     {
         return [
             'harga' => 'integer',
+            'is_harga_tampil' => 'boolean',
             'durasi_bulan' => 'integer',
             'max_users' => 'integer',
             'fitur' => 'array',
@@ -60,5 +62,14 @@ class Plan extends Model
     public function hargaLabel(): string
     {
         return 'Rp '.number_format($this->harga, 0, ',', '.');
+    }
+
+    /**
+     * Harga untuk halaman yang dilihat pelanggan. Panel superadmin tetap
+     * memakai hargaLabel().
+     */
+    public function hargaPublik(): string
+    {
+        return $this->is_harga_tampil ? $this->hargaLabel() : 'Hubungi admin';
     }
 }

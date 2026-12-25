@@ -41,8 +41,8 @@ class BelanjaController extends TimController
 
         $item = new BahanBakuItem([
             'kegiatan_id' => $kegiatan->id,
-            'nama' => $data['nama'] ?: $material?->nama,
-            'satuan' => $data['satuan'] ?: $material?->satuan,
+            'nama' => ($data['nama'] ?? null) ?: $material?->nama,
+            'satuan' => ($data['satuan'] ?? null) ?: $material?->satuan,
             'qty' => $data['qty'],
             'harga_satuan' => $data['harga_satuan'],
             'tanggal_beli' => $data['tanggal_beli'] ?? now()->toDateString(),

@@ -2,32 +2,37 @@
 @section('title', $proyek->nama)
 
 @php
-    $rp = fn ($n) => 'Rp '.number_format((int) $n, 0, ',', '.');
-    $kelolaRab = \App\Support\Izin::kelolaRab($user);
-    $tabs = ['ringkasan' => 'Ringkasan', 'rab' => 'Struktur & RAB', 'material' => 'Kebutuhan Material', 'log' => 'Log Harian', 'belanja' => 'Belanja'];
+    use App\Support\Izin;
+
+    $rp = fn ($n) => \App\Support\Rupiah::format($n);
+    $kelolaRab = Izin::kelolaRab($user) && ! $tim->hanyaBaca();
+    $tabs = ['ringkasan' => 'Ringkasan', 'rab' => 'Struktur & RAB', 'material' => 'Kebutuhan Material', 'log' => 'Laporan Harian', 'gambar' => 'Shop Drawing', 'belanja' => 'Belanja'];
+    if (Izin::kelolaKontrak($user)) {
+        $tabs['kontrak'] = 'Kontrak';
+    }
+    $warna = ['draft' => 'warning', 'berjalan' => 'primary', 'selesai' => 'success', 'batal' => 'danger'];
 @endphp
 
 @section('content')
-<div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-5">
-    <div>
-        <div class="text-muted fs-7">{{ $proyek->kode }} · {{ $proyek->lokasi ?: 'Lokasi belum diisi' }}</div>
-        <h2 class="fw-bolder mb-0">{{ $proyek->nama }}</h2>
+<div class="kepala">
+    <div class="min-w-0">
+        <a href="{{ route('tim.proyek.index', $tim->slug) }}" class="kepala__kembali"><i class="ki-outline ki-arrow-left" aria-hidden="true"></i>Semua proyek</a>
+        <h1 class="kepala__judul">{{ $proyek->nama }} <span class="badge badge-light-{{ $warna[$proyek->status->value] }} align-middle">{{ $proyek->status->label() }}</span></h1>
+        <div class="kepala__sub">{{ collect([$proyek->kode, $proyek->lokasi ?: 'Lokasi belum diisi', $proyek->klien_nama])->filter()->implode(' · ') }}</div>
     </div>
-    @if (\App\Support\Izin::kelolaKegiatan($user))
-        <div class="d-flex gap-2">
-            <a href="{{ route('tim.proyek.edit', [$tim->slug, $proyek]) }}" class="btn btn-sm btn-light">Ubah proyek</a>
-            <form method="POST" action="{{ route('tim.proyek.destroy', [$tim->slug, $proyek]) }}" data-confirm="Hapus proyek ini beserta seluruh RAB-nya?">
-                @csrf @method('DELETE')<button class="btn btn-sm btn-light-danger">Hapus</button>
-            </form>
+    @if (Izin::kelolaKegiatan($user) && ! $tim->hanyaBaca())
+        <div class="kepala__aksi">
+            <x-tombol jenis="ubah" teks="Ubah proyek" :href="route('tim.proyek.edit', [$tim->slug, $proyek])" />
+            <x-hapus :aksi="route('tim.proyek.destroy', [$tim->slug, $proyek])" tanya="Hapus proyek ini beserta seluruh RAB-nya?" teks="Hapus proyek" />
         </div>
     @endif
 </div>
 
-<ul class="nav nav-tabs nav-line-tabs fs-6 fw-semibold mb-6 flex-nowrap overflow-auto">
+<nav class="tab-proyek" aria-label="Bagian proyek">
     @foreach ($tabs as $k => $label)
-        <li class="nav-item"><a class="nav-link text-nowrap {{ $tab === $k ? 'active' : '' }}" href="{{ route('tim.proyek.show', [$tim->slug, $proyek, 'tab' => $k]) }}">{{ $label }}</a></li>
+        <a href="{{ route('tim.proyek.show', [$tim->slug, $proyek, 'tab' => $k]) }}" class="{{ $tab === $k ? 'aktif' : '' }}" @if ($tab === $k) aria-current="page" @endif>{{ $label }}</a>
     @endforeach
-</ul>
+</nav>
 
 @includeWhen(array_key_exists($tab, $tabs), 'tim.proyek.tab_'.$tab)
 @endsection

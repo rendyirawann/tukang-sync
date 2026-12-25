@@ -40,6 +40,8 @@ class PanelTimTest extends TimTestCase
 
         foreach (['dashboard', 'proyek', 'proyek/baru', "proyek/{$k->id}", "proyek/{$k->id}?tab=rab", "proyek/{$k->id}?tab=material",
             "proyek/{$k->id}?tab=log", "proyek/{$k->id}?tab=belanja", "proyek/{$k->id}/pekerjaan/{$p->id}", "proyek/{$k->id}/pekerjaan/baru",
+            "proyek/{$k->id}?tab=gambar", "proyek/{$k->id}?tab=kontrak", "proyek/{$k->id}/ubah", "proyek/{$k->id}/pekerjaan/{$p->id}/ubah",
+            "proyek/{$k->id}/log-harian/baru", "proyek/{$k->id}/shop-drawing/baru", 'laporan-harian', 'shop-drawing', 'kontrak', 'aktivitas',
             'material', 'analisa', 'analisa/baru', 'anggota', 'langganan', 'akun'] as $path) {
             $this->get($this->url($path))->assertOk();
         }
@@ -82,6 +84,20 @@ class PanelTimTest extends TimTestCase
 
         $this->delete($this->url("proyek/{$proyek->id}"))->assertRedirect();
         $this->assertSoftDeleted($proyek);
+    }
+
+    public function test_belanja_terbaru_tampil_paling_atas(): void
+    {
+        $this->actingAs($this->owner());
+        $k = Kegiatan::firstOrFail();
+
+        foreach (['Belanja lama' => 5, 'Belanja baru' => 0] as $nama => $hariLalu) {
+            $this->post($this->url("proyek/{$k->id}/belanja"), [
+                'nama' => $nama, 'qty' => 1, 'harga_satuan' => 1000, 'tanggal_beli' => now()->subDays($hariLalu)->toDateString(),
+            ])->assertSessionHasNoErrors();
+        }
+
+        $this->get($this->url("proyek/{$k->id}?tab=belanja"))->assertOk()->assertSeeInOrder(['Riwayat belanja', 'Belanja baru', 'Belanja lama']);
     }
 
     public function test_pesan_validasi_memakai_istilah_proyek_dan_material(): void

@@ -12,7 +12,7 @@ description: Membuat halaman publik Tukangsync yang terindeks benar - title, met
 3. Isi section SEO (dibaca partial SEO di `resources/views/partials/`, konfigurasi `config/seo.php`):
    ```blade
    @section('title', 'Paket & Harga')
-   @section('meta_description', 'Paket Tukangsync: Bulanan Rp49.000 atau Lifetime Rp99.000, maksimal 4 akun tim.')
+   @section('meta_description', 'Paket Tukangsync: Bulanan Rp49.000 atau Lifetime, maksimal 4 akun tim.')
    ```
    Title ≤ ±60 karakter, description ≤ ±155 karakter, satu `<h1>`, heading berurutan.
 4. Gambar: `alt` bermakna (logo `alt="{{ config('app.name') }}"`), `width`/`height`, `loading="lazy"` di bawah lipatan.

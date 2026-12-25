@@ -1,48 +1,64 @@
-@php $r = $ringkasan; $selisih = $r['pagu'] - $r['total_rab']; @endphp
-<div class="row g-5 mb-6">
+@php
+    $r = $ringkasan;
+    $selisih = $r['pagu'] - $r['total_rab'];
+    $persenBelanja = $r['total_rab'] > 0 ? round($r['realisasi_belanja'] / $r['total_rab'] * 100, 1) : null;
+@endphp
+<div class="angka-kotak">
     @foreach ([
-        ['Nilai kontrak / pagu', $rp($r['pagu']), null],
-        ['Total RAB', $rp($r['total_rab']), $r['jumlah_item'].' item pekerjaan'],
-        ['Selisih pagu − RAB', $rp($selisih), $selisih < 0 ? 'RAB melebihi pagu!' : 'margin'],
-        ['Progres fisik', $r['progres'].'%', 'senilai '.$rp($r['nilai_progres'])],
-        ['Realisasi belanja', $rp($r['realisasi_belanja']), $r['total_rab'] > 0 ? round($r['realisasi_belanja'] / $r['total_rab'] * 100, 1).'% dari RAB' : null],
-    ] as [$j, $v, $s])
-        <div class="col-6 col-xl">
-            <div class="card shadow-sm h-100"><div class="card-body">
-                <div class="text-muted fs-8">{{ $j }}</div>
-                <div class="fs-3 fw-bolder {{ $j === 'Selisih pagu − RAB' && $selisih < 0 ? 'text-danger' : '' }}" style="{{ $j === 'Selisih pagu − RAB' && $selisih < 0 ? '' : 'color:var(--tp-primary)' }}">{{ $v }}</div>
-                @if ($s)<div class="text-muted fs-8">{{ $s }}</div>@endif
-            </div></div>
+        ['Nilai kontrak / pagu', $r['pagu'], 'ki-document', $r['pagu'] ? null : 'belum diisi'],
+        ['Total RAB', $r['total_rab'], 'ki-calculator', $r['jumlah_item'].' item pekerjaan'],
+        ['Selisih pagu dan RAB', $selisih, 'ki-wallet', $selisih < 0 ? 'RAB melebihi pagu' : 'margin'],
+        ['Realisasi belanja', $r['realisasi_belanja'], 'ki-shop', $persenBelanja !== null ? \App\Support\Rupiah::persen($persenBelanja, 1).' dari RAB' : null],
+    ] as [$j, $n, $ikon, $s])
+        <div class="angka-kotak__satu">
+            <div class="angka-kotak__atas"><span class="angka-kotak__label">{{ $j }}</span><span class="ikon-kotak"><i class="ki-outline {{ $ikon }}" aria-hidden="true"></i></span></div>
+            <div class="angka-kotak__nilai {{ $n < 0 ? 'text-danger' : 'angka' }}">{{ $rp($n) }}</div>
+            @if ($s)<div class="angka-kotak__sub">{{ $s }}</div>@endif
         </div>
     @endforeach
 </div>
 
-<div class="row g-5">
-    <div class="col-xl-6">
-        <div class="card shadow-sm"><div class="card-header"><h3 class="card-title fw-bold">Per kategori pekerjaan</h3></div>
-            <div class="card-body pt-0 table-responsive"><table class="table table-row-dashed">
-                <thead><tr class="text-muted fs-8 text-uppercase"><th>Kategori</th><th class="text-end">Item</th><th class="text-end">Total</th><th class="text-end">%</th></tr></thead>
-                <tbody>
+<div class="jarak">
+    <div class="card"><div class="card-body">
+        <div class="d-flex justify-content-between align-items-baseline mb-3"><h2 class="bagian__judul">Progres fisik</h2><span class="fs-3 fw-bold angka">{{ \App\Support\Rupiah::persen($r['progres'], 1) }}</span></div>
+        <div class="progress progress-thin" style="height:10px"><div class="progress-bar" style="width:{{ $r['progres'] }}%"></div></div>
+        <div class="text-muted fs-7 mt-3">Senilai {{ $rp($r['nilai_progres']) }} dari {{ $rp($r['total_rab']) }}</div>
+    </div></div>
+
+    <div class="jarak jarak--2">
+        <div class="card"><div class="card-header align-items-center"><h2 class="card-title">Per kategori pekerjaan</h2></div>
+            <div class="card-body">
                 @forelse ($r['per_kategori'] as $k)
-                    <tr><td>{{ $k['label'] }}</td><td class="text-end">{{ $k['jumlah_item'] }}</td><td class="text-end fw-bold">{{ $rp($k['total']) }}</td><td class="text-end">{{ $k['persen'] }}%</td></tr>
+                    <div class="{{ $loop->last ? '' : 'mb-5' }}">
+                        <div class="d-flex justify-content-between gap-3 mb-2"><span>{{ $k['label'] }} <span class="text-muted fs-7">{{ $k['jumlah_item'] }} item</span></span><span class="fw-bold angka text-nowrap">{{ $rp($k['total']) }}</span></div>
+                        <div class="progress progress-thin" title="{{ $k['persen'] }}% dari total RAB"><div class="progress-bar" style="width:{{ $k['persen'] }}%;background:#4A7BC4"></div></div>
+                    </div>
                 @empty
-                    <tr><td colspan="4" class="text-muted text-center py-6">Belum ada item RAB.</td></tr>
+                    <x-kosong ikon="ki-calculator" judul="Belum ada item RAB" teks="Tambahkan bangunan dan item pekerjaan di tab Struktur & RAB." class="py-6" />
                 @endforelse
-                </tbody>
-            </table></div></div>
-    </div>
-    <div class="col-xl-6">
-        <div class="card shadow-sm"><div class="card-header"><h3 class="card-title fw-bold">Per lokasi</h3></div>
-            <div class="card-body pt-0 table-responsive"><table class="table table-row-dashed">
-                <thead><tr class="text-muted fs-8 text-uppercase"><th>Lokasi</th><th class="text-end">Total</th><th style="width:30%">Progres</th></tr></thead>
-                <tbody>
+            </div></div>
+        <div class="card"><div class="card-header align-items-center"><h2 class="card-title">Progres per lokasi</h2></div>
+            <div class="card-body">
                 @forelse ($r['per_lokasi'] as $l)
-                    <tr><td>{{ $l['lokasi'] }}</td><td class="text-end fw-bold">{{ $rp($l['total']) }}</td>
-                        <td><div class="d-flex align-items-center gap-2"><div class="progress progress-thin flex-grow-1"><div class="progress-bar" style="width:{{ $l['progres'] }}%;background:var(--tp-gold)"></div></div><span class="fs-8">{{ $l['progres'] }}%</span></div></td></tr>
+                    <div class="{{ $loop->last ? '' : 'mb-5' }}">
+                        <div class="d-flex justify-content-between gap-3 mb-2"><span>{{ $l['lokasi'] }}</span><span class="fw-bold angka text-nowrap">{{ \App\Support\Rupiah::persen($l['progres'], 1) }}</span></div>
+                        <div class="progress progress-thin"><div class="progress-bar" style="width:{{ $l['progres'] }}%"></div></div>
+                        <div class="text-muted fs-7 mt-1">{{ $rp($l['total']) }}</div>
+                    </div>
                 @empty
-                    <tr><td colspan="3" class="text-muted text-center py-6">Belum ada item RAB.</td></tr>
+                    <x-kosong ikon="ki-geolocation" judul="Belum ada lokasi" teks="Progres tiap lantai dan ruangan tampil setelah RAB diisi." class="py-6" />
                 @endforelse
-                </tbody>
-            </table></div></div>
+            </div></div>
     </div>
+
+    <div class="card"><div class="card-header align-items-center"><h2 class="card-title">Informasi proyek</h2></div><div class="card-body">
+        <dl class="data-jejer">
+            <div><dt>Pemberi tugas</dt><dd>{{ $proyek->klien_nama ?: 'Belum diisi' }}</dd></div>
+            <div><dt>Konsultan pengawas</dt><dd>{{ $proyek->konsultan_pengawas ?: '-' }}</dd></div>
+            <div><dt>Jadwal</dt><dd>{{ $proyek->tanggal_mulai?->translatedFormat('j M Y') ?? '…' }} – {{ $proyek->tanggal_selesai?->translatedFormat('j M Y') ?? '…' }}</dd></div>
+            <div><dt>Durasi</dt><dd>{{ $proyek->durasiHari() ? $proyek->durasiHari().' hari kalender' : '-' }}</dd></div>
+            <div><dt>Sumber dana</dt><dd>{{ $proyek->sumber_dana ?: '-' }}</dd></div>
+        </dl>
+        @if ($proyek->keterangan)<p class="teks-bebas text-muted mt-5 mb-0">{{ $proyek->keterangan }}</p>@endif
+    </div></div>
 </div>

@@ -31,7 +31,7 @@ class DemoTest extends TestCase
     public function test_beranda_menautkan_halaman_demo(): void
     {
         $this->get('/')->assertOk()->assertSee('Masuk sebagai Demo')->assertSee(route('demo'), false);
-        $this->get('/demo')->assertOk()->assertSee('Generate akun demo');
+        $this->get('/demo')->assertOk()->assertSee('Buat akun demo');
     }
 
     public function test_generate_membuat_tim_demo_aktif_dengan_akun_tiap_peran_dan_data_contoh(): void

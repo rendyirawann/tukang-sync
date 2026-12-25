@@ -21,9 +21,9 @@
                             <td class="text-muted fs-7">{{ $r->keterangan }}</td>
                             <td><span class="badge badge-light-{{ $r->aktif ? 'success' : 'secondary' }}">{{ $r->aktif ? 'Aktif' : 'Nonaktif' }}</span></td>
                             <td class="text-end text-nowrap">
-                                <button class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#rek-{{ $r->id }}">Ubah</button>
+                                <button class="btn btn-sm btn-light-primary" data-bs-toggle="modal" data-bs-target="#rek-{{ $r->id }}"><i class="ki-outline ki-pencil fs-6"></i> Ubah</button>
                                 <form method="POST" action="{{ route('saas.rekening.destroy', $r) }}" class="d-inline">@csrf @method('DELETE')
-                                    <button class="btn btn-sm btn-light-danger" onclick="return confirm('Hapus rekening ini?')">Hapus</button></form>
+                                    <button class="btn btn-sm btn-light-danger" onclick="return confirm('Hapus rekening ini?')"><i class="ki-outline ki-trash fs-6"></i> Hapus</button></form>
                             </td>
                         </tr>
                     @empty

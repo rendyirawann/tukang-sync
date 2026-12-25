@@ -20,9 +20,9 @@
                             <td class="text-muted fs-7">{{ $k->keterangan }}</td>
                             <td><span class="badge badge-light-{{ $k->aktif ? 'success' : 'secondary' }}">{{ $k->aktif ? 'Aktif' : 'Nonaktif' }}</span></td>
                             <td class="text-end text-nowrap">
-                                <button class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#kontak-{{ $k->id }}">Ubah</button>
+                                <button class="btn btn-sm btn-light-primary" data-bs-toggle="modal" data-bs-target="#kontak-{{ $k->id }}"><i class="ki-outline ki-pencil fs-6"></i> Ubah</button>
                                 <form method="POST" action="{{ route('saas.kontak.destroy', $k) }}" class="d-inline">@csrf @method('DELETE')
-                                    <button class="btn btn-sm btn-light-danger" onclick="return confirm('Hapus kontak ini?')">Hapus</button></form>
+                                    <button class="btn btn-sm btn-light-danger" onclick="return confirm('Hapus kontak ini?')"><i class="ki-outline ki-trash fs-6"></i> Hapus</button></form>
                             </td>
                         </tr>
                     @empty

@@ -2,9 +2,9 @@
 @section('title', 'Coba Demo')
 
 @section('content')
-<div class="container py-10" style="max-width:880px">
-    <h1 class="fw-bold mb-2">Coba {{ config('app.name') }} dengan akun demo</h1>
-    <p class="text-muted mb-8">
+<div class="pub__sedang">
+    <h1 class="pub__judul">Coba {{ config('app.name') }} dengan akun demo</h1>
+    <p class="pub__ket">
         Satu klik membuat tim demo pribadi lengkap dengan proyek contoh "Rumah Tinggal 2 Lantai" beserta RAB-nya,
         dan satu akun untuk setiap peran (Owner, Kontraktor, Mandor, Anggota, Viewer). Akun bisa dipakai di web
         maupun aplikasi Android.
@@ -14,9 +14,9 @@
         <div class="alert alert-danger">{{ $errors->first('demo') }}</div>
     @endif
 
-    <div class="card shadow-sm mb-6"><div class="card-body p-8">
-        <h4 class="fw-bold mb-4">Ketentuan akun demo</h4>
-        <ul class="text-gray-700 mb-6">
+    <div class="card mb-6"><div class="card-body">
+        <h2 class="bagian__judul mb-4">Ketentuan akun demo</h2>
+        <ul class="pub__daftar">
             <li>Akun dan seluruh datanya <b>dihapus otomatis {{ $masaJam }} jam</b> setelah dibuat.</li>
             <li>Daftar akun &amp; password hanya bisa dilihat ulang selama <b>{{ $cacheMenit }} menit</b> &mdash; segera salin atau unduh.</li>
             <li>Satu perangkat/jaringan hanya bisa membuat akun demo <b>sekali per {{ $jedaHari }} hari</b>.</li>
@@ -32,12 +32,10 @@
                 Ingin langsung memakai {{ config('app.name') }}? <a href="{{ route('daftar') }}" class="fw-bold">Daftarkan tim Anda</a>.
             </div>
         @else
-            <form method="POST" action="{{ route('demo.store') }}" id="demoForm">
+            <form method="POST" action="{{ route('demo.store') }}" id="demoForm" data-loader="Menyiapkan tim demo…">
                 @csrf
                 <x-honeypot />
-                <button class="btn btn-gold btn-lg" id="demoTombol">
-                    <span class="indicator-label">Generate akun demo</span>
-                </button>
+                <button class="btn btn-gold btn-lg" id="demoTombol">Buat akun demo</button>
             </form>
         @endif
     </div></div>
@@ -83,7 +81,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-light" id="demoSalin">Salin semua</button>
-                <a href="{{ route('demo.unduh') }}" class="btn btn-light">Unduh .txt</a>
+                <a href="{{ route('demo.unduh') }}" class="btn btn-light" data-unduh>Unduh .txt</a>
                 <a href="{{ $hasil['login_web'] }}" class="btn btn-primary">Masuk sekarang</a>
             </div>
         </div>
@@ -103,13 +101,12 @@
         // Pengunjung wajar sering langsung klik, jadi tunggu sisa waktunya lalu kirim sendiri.
         var dimuat = Date.now(), MIN = {{ (int) config('security.antispam.min_seconds', 3) }} * 1000 + 600, terkirim = false;
         form.addEventListener('submit', function (e) {
-            var t = document.getElementById('demoTombol');
             if (terkirim) { e.preventDefault(); return; }
             var sisa = MIN - (Date.now() - dimuat);
-            t.disabled = true;
-            t.innerText = 'Membuat akun demo...';
             if (sisa > 0) {
                 e.preventDefault();
+                Gerak.tombol(document.getElementById('demoTombol'), true);
+                Gerak.kunci(form.dataset.loader, true);
                 setTimeout(function () { terkirim = true; form.submit(); }, sisa);
             } else {
                 terkirim = true;

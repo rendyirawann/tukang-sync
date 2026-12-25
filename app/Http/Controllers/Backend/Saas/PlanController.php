@@ -73,6 +73,7 @@ class PlanController extends Controller
             'fitur' => array_values(array_filter(array_map('trim', preg_split('/\R/', (string) ($data['fitur'] ?? ''))))),
             'urutan' => $data['urutan'] ?? 0,
             'aktif' => $request->boolean('aktif'),
+            'is_harga_tampil' => $request->boolean('is_harga_tampil'),
         ];
     }
 }

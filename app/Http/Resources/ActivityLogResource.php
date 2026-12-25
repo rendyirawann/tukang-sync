@@ -16,11 +16,17 @@ class ActivityLogResource extends JsonResource
     {
         return [
             'auth' => 'Akun & Sesi',
-            'kegiatan' => 'Kegiatan',
-            'bahan_baku' => 'Bahan Baku',
+            'kegiatan' => 'Proyek',
+            'rab' => 'RAB & Struktur',
+            'laporan' => 'Laporan Harian',
+            'gambar' => 'Shop Drawing',
+            'kontrak' => 'Kontrak',
+            'bahan_baku' => 'Belanja & Bahan Baku',
+            'katalog' => 'Katalog & Analisa',
             'kas' => 'Arus Kas',
             'lampiran' => 'Lampiran',
             'pengguna' => 'Manajemen Akun',
+            'langganan' => 'Langganan',
             'pengaturan' => 'Pengaturan',
             'lain' => 'Lain-lain',
         ];

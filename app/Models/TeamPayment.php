@@ -97,6 +97,12 @@ class TeamPayment extends Model
         return 'Rp '.number_format($this->nominal, 0, ',', '.');
     }
 
+    /** Nominal untuk halaman pelanggan, mengikuti saklar harga paketnya. */
+    public function nominalPublik(): string
+    {
+        return $this->plan?->is_harga_tampil === false ? 'Diinformasikan admin' : $this->nominalLabel();
+    }
+
     public function jenisLabel(): string
     {
         return $this->jenis === 'perpanjangan' ? 'Perpanjangan' : 'Pendaftaran';
