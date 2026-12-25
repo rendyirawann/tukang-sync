@@ -5,6 +5,7 @@ use App\Http\Controllers\Tim\AkunController;
 use App\Http\Controllers\Tim\AnalisaController;
 use App\Http\Controllers\Tim\AnggotaController;
 use App\Http\Controllers\Tim\BelanjaController;
+use App\Http\Controllers\Tim\EksporLaporanController;
 use App\Http\Controllers\Tim\KontrakController;
 use App\Http\Controllers\Tim\LanggananController;
 use App\Http\Controllers\Tim\LogHarianController;
@@ -27,9 +28,11 @@ use Illuminate\Support\Facades\Route;
 // --- Proyek ---
 Route::get('/proyek', [ProyekController::class, 'index'])->name('proyek.index');
 Route::get('/proyek/baru', [ProyekController::class, 'create'])->name('proyek.create');
+Route::get('/proyek/ekspor', [EksporLaporanController::class, 'rekap'])->middleware('throttle:30,1')->name('proyek.ekspor.rekap');
 Route::post('/proyek', [ProyekController::class, 'store'])->name('proyek.store');
 Route::get('/proyek/{kegiatan}', [ProyekController::class, 'show'])->name('proyek.show');
 Route::get('/proyek/{kegiatan}/ubah', [ProyekController::class, 'edit'])->name('proyek.edit');
+Route::get('/proyek/{kegiatan}/ekspor/{jenis}', [EksporLaporanController::class, 'proyek'])->middleware('throttle:30,1')->name('proyek.ekspor');
 Route::put('/proyek/{kegiatan}', [ProyekController::class, 'update'])->name('proyek.update');
 Route::delete('/proyek/{kegiatan}', [ProyekController::class, 'destroy'])->name('proyek.destroy');
 

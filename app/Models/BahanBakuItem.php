@@ -86,6 +86,17 @@ class BahanBakuItem extends Model
         return $this->belongsTo(Kegiatan::class);
     }
 
+    /**
+     * Item RAB yang dibelanjai. Tetap terbaca setelah itemnya dihapus,
+     * karena uangnya sudah keluar.
+     *
+     * @return BelongsTo<Pekerjaan, $this>
+     */
+    public function pekerjaan(): BelongsTo
+    {
+        return $this->belongsTo(Pekerjaan::class)->withTrashed();
+    }
+
     /** @return BelongsTo<User, $this> */
     public function creator(): BelongsTo
     {

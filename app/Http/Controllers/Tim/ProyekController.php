@@ -29,13 +29,8 @@ class ProyekController extends TimController
 
         $proyek = Kegiatan::query()
             ->withSum('pekerjaan as rab_total', 'total')
-            ->when(StatusKegiatan::tryFrom($status), fn ($q) => $q->where('status', $status))
-            ->when($cari !== '', function ($q) use ($cari) {
-                $like = '%'.mb_strtolower($cari).'%';
-                $q->where(fn ($w) => $w->whereRaw('LOWER(nama) LIKE ?', [$like])
-                    ->orWhereRaw('LOWER(kode) LIKE ?', [$like])
-                    ->orWhereRaw('LOWER(lokasi) LIKE ?', [$like]));
-            })
+            ->search($cari)
+            ->status(StatusKegiatan::tryFrom($status)?->value)
             ->latest()
             ->paginate(15)
             ->withQueryString();

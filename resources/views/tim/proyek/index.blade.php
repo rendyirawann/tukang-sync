@@ -11,7 +11,20 @@
 @section('content')
 <div class="kepala">
     <p class="kepala__sub mb-0">Setiap proyek memuat RAB, kebutuhan material, laporan harian, shop drawing, dan kontraknya.</p>
-    @if ($kelola)<div class="kepala__aksi"><a href="{{ route('tim.proyek.create', $tim->slug) }}" class="btn btn-primary"><i class="ki-outline ki-plus" aria-hidden="true"></i>Proyek baru</a></div>@endif
+    <div class="kepala__aksi">
+        @if ($proyek->total() > 0)
+            @php $rekap = fn (string $bentuk) => route('tim.proyek.ekspor.rekap', array_filter([$tim->slug, 'q' => $cari, 'status' => $status, 'bentuk' => $bentuk, 'unduh' => 1])); @endphp
+            <div class="dropdown">
+                <button type="button" class="btn btn-garis" data-bs-toggle="dropdown" aria-expanded="false"><i class="ki-outline ki-file-down" aria-hidden="true"></i>Ekspor rekap</button>
+                <div class="dropdown-menu dropdown-menu-end turun">
+                    <div class="turun__judul">{{ $disaring ? $proyek->total().' proyek hasil saringan' : 'Semua proyek' }}</div>
+                    <a href="{{ $rekap('pdf') }}" class="turun__tautan" data-unduh><i class="ki-outline ki-file-down" aria-hidden="true"></i>Unduh PDF</a>
+                    <a href="{{ $rekap('excel') }}" class="turun__tautan" data-unduh><i class="ki-outline ki-file-sheet" aria-hidden="true"></i>Unduh Excel</a>
+                </div>
+            </div>
+        @endif
+        @if ($kelola)<a href="{{ route('tim.proyek.create', $tim->slug) }}" class="btn btn-primary"><i class="ki-outline ki-plus" aria-hidden="true"></i>Proyek baru</a>@endif
+    </div>
 </div>
 <div class="card">
     <form class="saring" method="GET" data-saring>

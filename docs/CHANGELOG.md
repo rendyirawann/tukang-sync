@@ -22,6 +22,11 @@ Semua perubahan penting dicatat di sini. Format mengikuti
   berlampiran RAB & daftar gambar. Saat difinalkan, isinya dibekukan.
 - **Shop drawing**: unggah gambar kerja, revisi R0, R1, …, dan persetujuan
   pengelola (disetujui, disetujui dengan catatan, atau perlu revisi).
+- **Ekspor laporan proyek** sebagai PDF berkop dan Excel: RAB (rekapitulasi &
+  rincian), progres pekerjaan (tanpa harga, untuk pemberi tugas), kebutuhan
+  material & upah, realisasi belanja (periode bisa dipilih), atau semuanya
+  sekaligus. Daftar proyek punya ekspor rekap yang mengikuti saringan. PDF
+  dibatasi 800 baris; selebihnya diarahkan ke Excel.
 - Notifikasi (ikon lonceng), log aktivitas panel tim, tema
   terang/gelap/ikuti sistem, dan menu profil.
 - Setelan per paket **Tampilkan harga ke pelanggan**. Bila mati, harga diganti
@@ -42,6 +47,8 @@ Semua perubahan penting dicatat di sini. Format mengikuti
 
 ### Diperbaiki
 - Riwayat belanja proyek menampilkan yang terlama di atas; kini yang terbaru.
+- Pesan dari server (misalnya "belum ada data") hilang bila unduhan gagal dibuat;
+  kini tampil.
 - Tombol Keluar tidak lagi menjadi putih saat disorot.
 
 ## [2.0.0] - 2026-11-08

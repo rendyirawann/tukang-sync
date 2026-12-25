@@ -496,6 +496,10 @@ a.langkah__satu:hover { border-color: var(--tp-gold); background: rgba(201, 164,
     .kepala__judul { font-size: 19px; }
     .kepala__aksi { width: 100%; }
     .kepala__aksi > *, .kepala__aksi form .btn, .kepala__aksi form .tombol-aksi { flex: 1 1 auto; justify-content: center; }
+    .kepala__aksi > .dropdown > .btn { width: 100%; }
+    .ekspor-kaki { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ekspor-kaki > * { margin: 0; }
+    .ekspor-kaki > :last-child { grid-column: 1 / -1; }
     .angka-kotak { grid-template-columns: 1fr 1fr; gap: 14px; }
     .angka-kotak__satu { padding: 16px; }
     .angka-kotak__nilai { font-size: 17px; }

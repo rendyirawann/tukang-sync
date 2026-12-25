@@ -101,10 +101,11 @@
     function unduh(a) {
         if (a.classList.contains('sedang-proses')) { return; }
         tombol(a, true);
-        fetch(a.href, { credentials: 'same-origin' }).then(function (r) {
+        // Pengalihan tidak diikuti di sini: pesannya hanya tampil sekali, jadi
+        // harus dibuka oleh halaman, bukan habis terbaca oleh fetch.
+        fetch(a.href, { credentials: 'same-origin', redirect: 'manual' }).then(function (r) {
             var sifat = r.headers.get('Content-Disposition') || '';
-            // Bukan berkas: server mengembalikan halaman berisi pesan. Tampilkan.
-            if (!r.ok || sifat.indexOf('attachment') < 0) { location.href = r.ok ? r.url : a.href; return null; }
+            if (!r.ok || sifat.indexOf('attachment') < 0) { location.href = a.href; return null; }
             return r.blob().then(function (b) {
                 var nama = /filename="?([^";]+)"?/.exec(sifat), t = d.createElement('a');
                 t.href = URL.createObjectURL(b);
