@@ -29,7 +29,7 @@
                 'inLanguage' => 'id-ID',
                 'description' => config('app.description'),
             ],
-            [
+            array_filter([
                 '@type' => 'WebApplication',
                 'name' => config('app.name'),
                 'url' => url('/'),
@@ -42,7 +42,7 @@
                     'price' => (string) $p->harga,
                     'priceCurrency' => 'IDR',
                 ])->values()->all(),
-            ],
+            ]),
         ],
     ];
 @endphp
@@ -78,7 +78,7 @@
         <nav class="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex" aria-label="Navigasi utama">
             <a href="#fitur" class="transition-colors hover:text-navy-900">Fitur</a>
             <a href="#kalkulator" class="transition-colors hover:text-navy-900">Simulasi RAB</a>
-            <a href="#harga" class="transition-colors hover:text-navy-900">Harga</a>
+            <a href="#harga" class="transition-colors hover:text-navy-900">Paket</a>
         </nav>
 
         <div class="flex items-center gap-2">
@@ -93,7 +93,7 @@
     <nav id="tsMenu" class="hidden border-t border-slate-200 bg-white px-5 py-3 md:hidden" aria-label="Navigasi seluler">
         <a href="#fitur" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Fitur</a>
         <a href="#kalkulator" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Simulasi RAB</a>
-        <a href="#harga" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Harga</a>
+        <a href="#harga" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Paket</a>
         <a href="#masuk" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-navy-700 hover:bg-slate-50">Masuk dengan kode tim</a>
         <a href="{{ route('demo') }}" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-navy-700 hover:bg-slate-50">Masuk sebagai Demo</a>
     </nav>
@@ -398,11 +398,11 @@
     </div>
 </section>
 
-{{-- ============ HARGA ============ --}}
+{{-- ============ PAKET ============ --}}
 <section id="harga" class="scroll-mt-16 border-b border-slate-200 bg-slate-50/70 py-20">
     <div class="mx-auto max-w-full px-5 sm:px-8">
         <div class="mx-auto mb-12 max-w-xl text-center">
-            <p class="mb-2 text-xs font-bold uppercase tracking-wider text-gold-600">Harga</p>
+            <p class="mb-2 text-xs font-bold uppercase tracking-wider text-gold-600">Paket</p>
             <h2 class="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">Pilih paket</h2>
             <p class="mt-2 text-base text-slate-600">Satu paket untuk satu tim. Tanpa biaya tambahan per proyek.</p>
         </div>
@@ -473,7 +473,7 @@
         <nav class="flex items-center gap-6 font-medium" aria-label="Tautan bawah">
             <a href="#fitur" class="hover:text-navy-900">Fitur</a>
             <a href="#kalkulator" class="hover:text-navy-900">Simulasi RAB</a>
-            <a href="#harga" class="hover:text-navy-900">Harga</a>
+            <a href="#harga" class="hover:text-navy-900">Paket</a>
             <a href="#masuk" class="font-semibold text-navy-600 hover:underline">Masuk</a>
         </nav>
     </div>

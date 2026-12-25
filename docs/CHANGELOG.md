@@ -37,7 +37,8 @@ Semua perubahan penting dicatat di sini. Format mengikuti
 - Semua dropdown punya kolom pencarian (`public/assets/js/pilihan-cari.js`).
 - Setiap proses memunculkan penanda memuat dan mengunci tombol sehingga tidak
   terkirim dua kali (`public/assets/js/gerak.js`).
-- Harga paket Lifetime tidak lagi tampil ke pelanggan.
+- Harga paket (Bulanan maupun Lifetime) tidak lagi tampil ke pelanggan. Paket
+  baru juga dimulai dengan harga tersembunyi.
 
 ### Diperbaiki
 - Riwayat belanja proyek menampilkan yang terlama di atas; kini yang terbaru.

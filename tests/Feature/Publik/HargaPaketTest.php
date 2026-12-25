@@ -9,6 +9,7 @@ use Database\Seeders\RolePermissionSeeder;
 use Database\Seeders\SaasSeeder;
 use Database\Seeders\SuperAdminSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class HargaPaketTest extends TestCase
@@ -21,52 +22,69 @@ class HargaPaketTest extends TestCase
         $this->seed([RolePermissionSeeder::class, SuperAdminSeeder::class, SaasSeeder::class]);
     }
 
-    private function lifetime(): Plan
+    /** @return array<string, array{string}> */
+    public static function paket(): array
     {
-        return Plan::where('kode', 'lifetime')->firstOrFail();
+        return ['bulanan' => ['bulanan'], 'lifetime' => ['lifetime']];
     }
 
-    public function test_paket_lifetime_tampil_tanpa_harga_di_halaman_publik(): void
+    private function plan(string $kode): Plan
     {
-        $p = $this->lifetime();
+        return Plan::where('kode', $kode)->firstOrFail();
+    }
+
+    private function angka(Plan $p): string
+    {
+        return number_format($p->harga, 0, ',', '.');
+    }
+
+    #[DataProvider('paket')]
+    public function test_paket_tampil_tanpa_harga_di_halaman_publik(string $kode): void
+    {
+        $p = $this->plan($kode);
         $this->assertGreaterThan(0, $p->harga);
-        $angka = number_format($p->harga, 0, ',', '.');
 
         foreach (['/', '/daftar'] as $url) {
             $this->get($url)->assertOk()->assertSee($p->nama)->assertSee('Hubungi admin')
-                ->assertDontSee($angka)->assertDontSee((string) $p->harga);
+                ->assertDontSee($p->hargaLabel())->assertDontSee('"price"', false);
         }
     }
 
-    public function test_paket_lain_tetap_menampilkan_harga(): void
+    #[DataProvider('paket')]
+    public function test_nominal_tidak_bocor_di_status_tim_dan_langganan(string $kode): void
     {
-        $b = Plan::where('kode', 'bulanan')->firstOrFail();
-
-        $this->get('/daftar')->assertSee($b->hargaLabel());
-    }
-
-    public function test_nominal_lifetime_tidak_bocor_di_status_tim_dan_langganan(): void
-    {
-        $p = $this->lifetime();
-        $angka = number_format($p->harga, 0, ',', '.');
+        $p = $this->plan($kode);
         $bayar = app(PenyediaTim::class)->daftar([
             'nama_tim' => 'Tim L', 'nama' => 'L', 'email' => 'l@x.test', 'no_wa' => '08123456789', 'password' => 'password123', 'peran' => 'owner',
         ], $p);
 
-        $this->get("/{$bayar->team->slug}/status")->assertOk()->assertSee('Diinformasikan admin')->assertDontSee($angka);
+        $this->get("/{$bayar->team->slug}/status")->assertOk()->assertSee('Diinformasikan admin')->assertDontSee($this->angka($p));
 
         app(PenyediaTim::class)->konfirmasi($bayar, User::whereNull('team_id')->firstOrFail());
-        $this->actingAs(User::where('email', 'l@x.test')->firstOrFail())
-            ->get("/{$bayar->team->slug}/langganan")->assertOk()->assertDontSee($angka);
+        $langganan = $this->actingAs(User::where('email', 'l@x.test')->firstOrFail())
+            ->get("/{$bayar->team->slug}/langganan")->assertOk();
+
+        foreach (Plan::all() as $plan) {
+            $langganan->assertDontSee($this->angka($plan));
+        }
     }
 
-    public function test_superadmin_bisa_menampilkan_harganya_lagi(): void
+    public function test_superadmin_tetap_melihat_harga_dan_bisa_menampilkannya_lagi(): void
     {
-        $p = $this->lifetime();
+        $p = $this->plan('bulanan');
         $this->actingAs(User::whereNull('team_id')->firstOrFail());
-        $this->get(route('saas.paket.index'))->assertOk()->assertSee(number_format($p->harga, 0, ',', '.'));
+        $this->get(route('saas.paket.index'))->assertOk()->assertSee($this->angka($p));
 
         $p->update(['is_harga_tampil' => true]);
         $this->get('/daftar')->assertSee($p->hargaLabel());
+        $this->get('/')->assertSee($p->hargaLabel())->assertSee('"price":"'.$p->harga.'"', false);
+    }
+
+    public function test_paket_baru_tidak_menampilkan_harga_sebelum_dinyalakan(): void
+    {
+        $p = Plan::create(['kode' => 'tahunan', 'nama' => 'Tahunan', 'harga' => 512345, 'durasi_bulan' => 12, 'max_users' => 4, 'aktif' => true])->refresh();
+
+        $this->assertFalse($p->is_harga_tampil);
+        $this->get('/daftar')->assertSee('Tahunan')->assertDontSee('512.345');
     }
 }

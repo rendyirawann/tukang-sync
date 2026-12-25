@@ -23,6 +23,8 @@ class SaasSeeder extends Seeder
         Plan::updateOrCreate(['kode' => 'bulanan'], [
             'nama' => 'Bulanan',
             'harga' => 49000,
+            // Harga hanya disampaikan admin, tidak ditampilkan ke pelanggan.
+            'is_harga_tampil' => false,
             'durasi_bulan' => 1,
             'max_users' => 4,
             'deskripsi' => 'Bayar per bulan, bisa berhenti kapan saja.',
@@ -34,7 +36,6 @@ class SaasSeeder extends Seeder
         Plan::updateOrCreate(['kode' => 'lifetime'], [
             'nama' => 'Lifetime',
             'harga' => 99000,
-            // Harga lifetime hanya disampaikan admin, tidak ditampilkan.
             'is_harga_tampil' => false,
             'durasi_bulan' => null,
             'max_users' => 4,

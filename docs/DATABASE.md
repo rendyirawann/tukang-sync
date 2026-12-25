@@ -102,6 +102,7 @@ erDiagram
 | `2026_12_25_000300_create_kontrak_table.php` | kontrak |
 | `2026_12_25_000400_create_shop_drawings_tables.php` | shop_drawings, shop_drawing_revisi |
 | `2026_12_25_000500_add_notifikasi_dibaca_pada_to_users.php` | penanda notifikasi terbaca |
+| `2026_12_25_000600_sembunyikan_harga_semua_paket.php` | harga semua paket disembunyikan, nilai awal saklarnya mati |
 
 Hapus tim: `forceDelete()` menghapus seluruh data tim lewat cascade;
 `delete()` (soft delete) hanya menyembunyikannya.

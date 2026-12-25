@@ -24,7 +24,7 @@ class PendaftaranTest extends TestCase
 
     public function test_beranda_dan_form_daftar_tampil(): void
     {
-        $this->get('/')->assertOk()->assertSee('Lifetime')->assertSee('Rp 49.000');
+        $this->get('/')->assertOk()->assertSee('Lifetime')->assertSee('Hubungi admin')->assertDontSee('49.000');
         $this->get('/daftar?paket=lifetime')->assertOk()->assertSee('Daftarkan tim Anda');
     }
 
@@ -43,7 +43,7 @@ class PendaftaranTest extends TestCase
         $this->assertFalse(User::where('email', 'andi@uji.test')->first()->is_active);
 
         $this->get("/{$tim->slug}/status?baru=1")->assertOk()
-            ->assertSee($tim->slug)->assertSee('wa.me/6281234567890', false)->assertSee('Rp 49.000');
+            ->assertSee($tim->slug)->assertSee('wa.me/6281234567890', false)->assertSee('Diinformasikan admin')->assertDontSee('49.000');
     }
 
     public function test_honeypot_tidak_membuat_tim(): void
